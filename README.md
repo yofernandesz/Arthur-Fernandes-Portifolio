@@ -1,0 +1,89 @@
+<p align="center">
+  <img src="public/images/compartilhamento.jpg" width="900" alt="Monograma AF e assinatura Arthur Fernandes em uma composição de arquitetura e luz" />
+</p>
+
+<h1 align="center">Arthur Fernandes · Portfólio</h1>
+
+<p align="center">Portfólio profissional de desenvolvimento de software, com projetos web e mobile e uma experiência editorial em português.</p>
+
+<p align="center">
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-30221C?labelColor=5D4037" alt="React 19" /></a>
+  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-7-30221C?labelColor=5D4037" alt="Vite 7" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24%20LTS-30221C?labelColor=5D4037" alt="Node.js 24 LTS" /></a>
+  <a href="https://github.com/yofernandesz/arthur-fernandes-portfolio/actions/workflows/ci.yml"><img src="https://github.com/yofernandesz/arthur-fernandes-portfolio/actions/workflows/ci.yml/badge.svg?branch=main" alt="Status da pipeline Qualidade e publicação" /></a>
+</p>
+
+## Sobre o projeto
+
+O portfólio apresenta Arthur Fernandes, suas áreas de interesse e projetos como **BuscaGames**, plataforma de descoberta de jogos, e **Luminus**, projeto Android voltado à medição de luminosidade. A navegação reúne apresentação, tecnologias, galeria e contatos em uma única página. O site inclui indicador de seção, menu mobile, navegação por teclado e animações que respeitam a preferência por movimento reduzido.
+
+## Demonstração visual
+
+Capturas do portfólio renderizado no Chromium.
+
+<img src="docs/assets/desktop.webp" width="900" alt="Portfólio no desktop com o nome Arthur Fernandes à esquerda e um estudo de luz arquitetônico à direita" />
+
+<details>
+<summary>Ver a versão mobile</summary>
+
+<img src="docs/assets/mobile.webp" width="340" alt="Portfólio no celular com cabeçalho compacto e conteúdo em uma coluna" />
+
+</details>
+
+## Tecnologias e arquitetura
+
+A interface usa React, JavaScript, HTML semântico, CSS nativo e ícones Lucide. O Node.js executa as ferramentas, e o Vite gera os arquivos estáticos. A navegação usa âncoras, e a lógica de conteúdo e de rolagem é executada no navegador.
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| `src/components/` | Seções, menus e componentes visuais |
+| `src/data/portfolio.js` | Perfil, tecnologias, projetos, contatos e metadados |
+| `src/styles/` | Identidade visual, layout e movimento |
+| `public/` | Imagens WebP, fontes locais, favicon e metadados de compartilhamento |
+| `tests/` | Testes do build no Chromium com Playwright |
+| `.github/workflows/` | Validação e etapa de publicação pelo GitHub Actions |
+
+## Instalação e testes
+
+Use Node.js 24 LTS (`nvm use`, se tiver nvm) e execute:
+
+```bash
+npm ci
+npm run dev
+```
+
+Para validar o build de produção:
+
+```bash
+npm run lint
+npm audit --audit-level=high
+npm run build
+npx playwright install chromium
+npm test
+```
+
+Os testes verificam carregamento dos recursos, CSP, console, menu mobile, abertura por âncora, navegação por teclado, links externos e detalhes dos projetos. A CI executa os testes com um prefixo de URL para verificar a compatibilidade com o GitHub Pages.
+
+## Configuração e conteúdo
+
+`PORTFOLIO_URL` é opcional no desenvolvimento. Defina-a no ambiente de build ou em um arquivo local baseado em [.env.example](.env.example). Use a URL pública HTTPS completa, incluindo o prefixo do repositório quando aplicável. Esse valor define o caminho dos recursos, a URL canônica e os metadados sociais do build.
+
+- **Projetos e tecnologias.** Edite [portfolio.js](src/data/portfolio.js). Para incluir um projeto, copie uma entrada, use um `id` único e preencha dados verificados. `featured: true` dá mais espaço ao item na galeria.
+- **Contatos.** Preencha `contact.email` com o endereço sem `mailto:` e os perfis com URLs HTTPS. Campos vazios ficam fora da interface.
+- **Imagens.** Salve os arquivos em `public/images/` e informe `src`, `alt`, `width` e `height` em `hero.photo`, `about.photo` ou no campo `image` do projeto. Use proporções aproximadas de 4:5 para a hero, 5:6 em Sobre mim e 3:2 para projetos. O caminho do arquivo começa em `/images/`. Para compartilhar, ajuste `seo.image` (1200 × 630). O favicon vem de `seo.favicon`.
+
+## Segurança
+
+Consulte a [política de segurança](SECURITY.md) para reportar problemas e conhecer os controles. A CI usa Gitleaks, auditoria npm, permissões restritas e Actions fixadas por SHA. Os builds de produção incluem uma política de conteúdo restritiva.
+
+## Deploy e rollback
+
+O diretório de saída é `dist/`. No **GitHub Pages**, selecione GitHub Actions como origem e configure as variáveis `PORTFOLIO_URL` e `PAGES_PUBLICATION_ENABLED=true` somente quando o plano e a visibilidade escolhida permitirem a publicação. Execute manualmente **Qualidade e publicação** na branch `main`. A etapa de publicação depende da validação e confere o endereço HTTPS retornado.
+
+Para hospedar na **Vercel**, use o preset Vite, o comando `npm run build` e a saída `dist`. Configure `PORTFOLIO_URL` para o domínio selecionado.
+
+Para reverter uma mudança em produção, reverta o commit por Pull Request, aguarde a CI e execute novamente o workflow na `main`. O histórico e as tags continuam disponíveis para inspeção.
+
+## Autor
+
+[Arthur Fernandes (@yofernandesz)](https://github.com/yofernandesz)
