@@ -10,6 +10,7 @@
   <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-30221C?labelColor=5D4037" alt="React 19" /></a>
   <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-7-30221C?labelColor=5D4037" alt="Vite 7" /></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24%20LTS-30221C?labelColor=5D4037" alt="Node.js 24 LTS" /></a>
+  <a href="https://github.com/yofernandesz/Arthur-Fernandes-Portifolio/actions/workflows/ci.yml"><img src="https://github.com/yofernandesz/Arthur-Fernandes-Portifolio/actions/workflows/ci.yml/badge.svg?branch=main" alt="Status do GitHub Actions na main" /></a>
 </p>
 
 ## Sobre o projeto
