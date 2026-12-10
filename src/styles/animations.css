@@ -1,0 +1,58 @@
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .hero-in { animation: rise 720ms var(--ease) both; }
+  .hero-copy > :nth-child(2) { animation-delay: 80ms; }
+  .hero-copy > :nth-child(3) { animation-delay: 150ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 215ms; }
+  .hero-copy > :nth-child(5) { animation-delay: 280ms; }
+  .hero-figure { animation-delay: 125ms; }
+  .hero-figure .portrait-frame { animation: unmask 790ms var(--ease) both; }
+  .scroll-circle svg { animation: drift 750ms 420ms var(--ease) 2; }
+
+  .will-reveal {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+    transition: opacity 630ms var(--ease), transform 630ms var(--ease);
+    transition-delay: var(--delay, 0ms);
+  }
+  .will-reveal[data-reveal="slide"] { transform: translate3d(.9rem, 0, 0); }
+  .will-reveal.is-visible, .will-reveal:focus-within { opacity: 1; transform: none; }
+  .will-reveal:focus-within { transition-delay: 0ms; }
+  .is-visible[data-reveal="image"] .about-media { animation: unmask 760ms var(--ease) both; }
+  .is-visible .section-label > span:nth-child(2) { animation: extend 670ms var(--ease) both; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(1.05rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes unmask {
+    from { clip-path: inset(9% 0 0); opacity: .35; }
+    to { clip-path: inset(-.7rem); opacity: 1; }
+  }
+
+  @keyframes drift {
+    50% { transform: translateY(3px); }
+  }
+
+  @keyframes extend {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .portrait-media img, .project:hover img, .project:focus-within img { transform: none; }
+}
+
+@media print {
+  .site-header, .scroll-nav, .scroll-progress, .scroll-prompt { display: none; }
+  .hero { padding-top: 0; }
+  .will-reveal { opacity: 1; transform: none; }
+}
