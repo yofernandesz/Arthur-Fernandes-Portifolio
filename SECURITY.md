@@ -11,3 +11,7 @@ A versão 1.x do portfólio recebe correções de segurança. Para comunicar uma
 - A CI usa Gitleaks com saída mascarada, `npm audit` com bloqueio para severidade alta ou crítica e testes de navegador sobre o build. Os arquivos de workflow restringem permissões e fixam Actions por SHA completo.
 
 Se uma credencial aparecer em um commit, revogue-a e substitua-a antes de qualquer publicação. Combine com os mantenedores a remoção dos dados do histórico e demais cópias quando necessário.
+
+## Configuração no GitHub
+
+Quando disponível no plano do repositório, habilite Dependabot Alerts e Security Updates, Secret Scanning, Push Protection e CodeQL. Em `main`, exija Pull Request e a verificação **Validar portfólio**, e bloqueie force push e exclusão. As atualizações de versões do Dependabot estão em [.github/dependabot.yml](.github/dependabot.yml). O Gitleaks e a auditoria npm da CI complementam esses recursos.

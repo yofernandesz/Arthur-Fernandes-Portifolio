@@ -10,7 +10,6 @@
   <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-30221C?labelColor=5D4037" alt="React 19" /></a>
   <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-7-30221C?labelColor=5D4037" alt="Vite 7" /></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24%20LTS-30221C?labelColor=5D4037" alt="Node.js 24 LTS" /></a>
-  <a href="https://github.com/yofernandesz/arthur-fernandes-portfolio/actions/workflows/ci.yml"><img src="https://github.com/yofernandesz/arthur-fernandes-portfolio/actions/workflows/ci.yml/badge.svg?branch=main" alt="Status da pipeline Qualidade e publicação" /></a>
 </p>
 
 ## Sobre o projeto
@@ -62,7 +61,7 @@ npx playwright install chromium
 npm test
 ```
 
-Os testes verificam carregamento dos recursos, CSP, console, menu mobile, abertura por âncora, navegação por teclado, links externos e detalhes dos projetos. A CI executa os testes com um prefixo de URL para verificar a compatibilidade com o GitHub Pages.
+O workflow está em [Qualidade e publicação](.github/workflows/ci.yml). Os testes verificam carregamento dos recursos, CSP, console, menu mobile, abertura por âncora, navegação por teclado, links externos e detalhes dos projetos. A CI executa os testes com um prefixo de URL para verificar a compatibilidade com o GitHub Pages.
 
 ## Configuração e conteúdo
 
