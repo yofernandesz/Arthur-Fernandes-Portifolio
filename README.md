@@ -70,7 +70,7 @@ O workflow está em [Qualidade e publicação](.github/workflows/ci.yml). Os tes
 
 - **Projetos e tecnologias.** Edite [portfolio.js](src/data/portfolio.js). Para incluir um projeto, copie uma entrada, use um `id` único e preencha dados verificados. `featured: true` dá mais espaço ao item na galeria.
 - **Contatos.** Preencha `contact.email` com o endereço sem `mailto:` e os perfis com URLs HTTPS. Campos vazios ficam fora da interface.
-- **Imagens.** Salve os arquivos em `public/images/` e informe `src`, `alt`, `width` e `height` em `hero.photo`, `about.photo` ou no campo `image` do projeto. Use proporções aproximadas de 4:5 para a hero, 5:6 em Sobre mim e 3:2 para projetos. O caminho do arquivo começa em `/images/`. Para compartilhar, ajuste `seo.image` (1200 × 630). O favicon vem de `seo.favicon`.
+- **Imagens.** Salve os arquivos em `public/images/` e informe `src`, `alt`, `width` e `height` em `hero.photo`, `about.photo` ou no campo `image` do projeto. Use proporções aproximadas de 4:5 para a hero, 5:6 em Sobre mim e 3:2 para projetos. O caminho do arquivo começa em `/images/`. Para capturas de interface, use `image.screenshot: true` e inclua imagens complementares em `screenshots`, com legendas. Para compartilhar, ajuste `seo.image` (1200 × 630). O favicon vem de `seo.favicon`.
 
 ## Segurança
 
