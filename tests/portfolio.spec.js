@@ -25,7 +25,7 @@ test('build carrega imagens e fontes com CSP e sem erros no console', async ({ p
     await document.fonts.ready;
     return elements.map((element) => new URL(element.currentSrc).pathname);
   });
-  expect(images).toHaveLength(4);
+  expect(images).toHaveLength(6);
   expect(images.every((path) => path.startsWith(`${basePath}images/`))).toBeTruthy();
   await expect.poll(() => page.evaluate(() => document.fonts.check('16px Inter'))).toBeTruthy();
   expect(errors).toEqual([]);
@@ -64,6 +64,14 @@ test('teclado, projetos e destinos externos', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(details).toHaveAttribute('open', '');
   await expect(page.getByText('Reunir descoberta de jogos', { exact: false })).toBeVisible();
+
+  const screens = page.locator('#projetos .project-screens');
+  await expect(screens).not.toHaveAttribute('open');
+  await screens.getByText('Ver telas do BuscaGames').focus();
+  await page.keyboard.press('Enter');
+  await expect(screens).toHaveAttribute('open', '');
+  await expect(screens.getByRole('img')).toHaveCount(2);
+  await expect(screens.getByText('Catálogo no celular')).toBeVisible();
 
   const external = page.locator('a[target="_blank"]');
   for (const link of await external.all()) {

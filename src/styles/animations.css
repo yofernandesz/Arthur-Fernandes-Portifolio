@@ -48,7 +48,7 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .portrait-media img, .project:hover img, .project:focus-within img { transform: none; }
+  .portrait-media img, .project:hover .project-image img, .project:focus-within .project-image img { transform: none; }
 }
 
 @media print {
