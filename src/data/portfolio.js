@@ -8,13 +8,13 @@ export const portfolio = {
     favicon: '/favicon.svg',
   },
   hero: {
-    headline: 'Transformando ideias em experiências digitais.',
-    description: 'Desenvolvedor em constante evolução, interessado em tecnologia, criatividade e construção de soluções digitais funcionais.',
+    headline: 'Desenvolvimento web e mobile, com foco na experiência de uso.',
+    description: 'Conheça o BuscaGames, uma plataforma para descobrir jogos, e o Luminus, um projeto Android para medir a luz ambiente.',
     photo: null,
     cover: '/images/profile/arquitetura.webp',
   },
   about: {
-    intro: 'Sou Arthur Fernandes, desenvolvedor em constante evolução. Tenho interesse em tecnologia, criatividade e na forma como o software pode resolver problemas do cotidiano.',
+    intro: 'Sou Arthur Fernandes. Desenvolvo projetos para web e Android e me interesso por como o software pode facilitar tarefas do cotidiano.',
     approach: 'Gosto de partir do problema, testar ideias e dar atenção aos detalhes que tornam uma interface mais clara e simples de usar.',
     interests: 'Desenvolvimento web, interfaces e aplicações móveis.',
     goals: 'Aprofundar meus conhecimentos e colaborar em projetos com problemas reais para resolver.',
@@ -24,9 +24,9 @@ export const portfolio = {
     cover: '/images/profile/detalhe.webp',
   },
   skills: [
-    { group: 'Front-end', icon: 'layout', items: ['React', 'JavaScript', 'HTML5', 'CSS3'] },
+    { group: 'Front-end', icon: 'layout', items: ['React', 'Vite', 'JavaScript', 'HTML', 'CSS'] },
     { group: 'Back-end e integração', icon: 'code', items: ['Node.js', 'APIs REST'] },
-    { group: 'Versionamento', icon: 'branch', items: ['Git', 'GitHub'] },
+    { group: 'Versionamento', icon: 'branch', items: ['Git', 'GitHub', 'GitHub Actions'] },
     { group: 'Cloud e publicação', icon: 'cloud', items: ['AWS', 'Vercel'] },
   ],
   projects: [

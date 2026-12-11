@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## Em desenvolvimento
+
+- Nova identidade em verde escuro, com tipografia de destaque e ações principais mais visíveis.
+- Cartões redesenhados para tecnologias e projetos, com destaque para a demonstração do BuscaGames.
+- Apresentação profissional e capturas do README atualizadas.
+
 ## 1.0.0
 
 - Portfólio responsivo em português com apresentação pessoal, tecnologias e navegação por âncoras.

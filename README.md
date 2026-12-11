@@ -15,18 +15,18 @@
 
 ## Sobre o projeto
 
-O portfólio apresenta Arthur Fernandes, suas áreas de interesse e projetos como **BuscaGames**, plataforma de descoberta de jogos, e **Luminus**, projeto Android voltado à medição de luminosidade. A navegação reúne apresentação, tecnologias, galeria e contatos em uma única página. O site inclui indicador de seção, menu mobile, navegação por teclado e animações que respeitam a preferência por movimento reduzido.
+O portfólio apresenta Arthur Fernandes, suas áreas de interesse e projetos como **BuscaGames**, plataforma de descoberta de jogos, e **Luminus**, projeto Android voltado à medição de luminosidade. A navegação reúne apresentação, tecnologias, galeria e contatos em uma única página. A interface usa tons de verde escuro e destaca a demonstração e as capturas reais do BuscaGames. O site inclui indicador de seção, menu mobile, navegação por teclado e animações que respeitam a preferência por movimento reduzido.
 
 ## Demonstração visual
 
 Capturas do portfólio renderizado no Chromium.
 
-<img src="docs/assets/desktop.webp" width="900" alt="Portfólio no desktop com o nome Arthur Fernandes à esquerda e um estudo de luz arquitetônico à direita" />
+<img src="docs/assets/desktop.webp" width="900" alt="Portfólio em verde escuro no desktop, com o nome Arthur Fernandes e uma fotografia de arquitetura iluminada" />
 
 <details>
 <summary>Ver a versão mobile</summary>
 
-<img src="docs/assets/mobile.webp" width="340" alt="Portfólio no celular com cabeçalho compacto e conteúdo em uma coluna" />
+<img src="docs/assets/mobile.webp" width="340" alt="Apresentação no celular com botões para projetos e perfil, seguidos da fotografia arquitetônica" />
 
 </details>
 
@@ -70,7 +70,7 @@ O workflow está em [Qualidade e publicação](.github/workflows/ci.yml). Os tes
 
 - **Projetos e tecnologias.** Edite [portfolio.js](src/data/portfolio.js). Para incluir um projeto, copie uma entrada, use um `id` único e preencha dados verificados. `featured: true` dá mais espaço ao item na galeria.
 - **Contatos.** Preencha `contact.email` com o endereço sem `mailto:` e os perfis com URLs HTTPS. Campos vazios ficam fora da interface.
-- **Imagens.** Salve os arquivos em `public/images/` e informe `src`, `alt`, `width` e `height` em `hero.photo`, `about.photo` ou no campo `image` do projeto. Use proporções aproximadas de 4:5 para a hero, 5:6 em Sobre mim e 3:2 para projetos. O caminho do arquivo começa em `/images/`. Para capturas de interface, use `image.screenshot: true` e inclua imagens complementares em `screenshots`, com legendas. Para compartilhar, ajuste `seo.image` (1200 × 630). O favicon vem de `seo.favicon`.
+- **Imagens.** Salve os arquivos em `public/images/` e informe `src`, `alt`, `width` e `height` em `hero.photo`, `about.photo` ou no campo `image` do projeto. Use imagens quase quadradas para a apresentação e Sobre mim, e no formato 3:2 para capas de projetos. O caminho do arquivo começa em `/images/`. Para capturas de interface, use `image.screenshot: true` e inclua imagens complementares em `screenshots`, com legendas. Para compartilhar, ajuste `seo.image` (1200 × 630). O favicon vem de `seo.favicon`.
 
 ## Segurança
 

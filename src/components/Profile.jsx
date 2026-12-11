@@ -1,14 +1,14 @@
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Cloud, CodeXml, GitBranch, LayoutPanelTop } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Cloud, CodeXml, GitBranch, LayoutPanelTop } from 'lucide-react';
 import { portfolio } from '../data/portfolio.js';
 import { Media, SectionLabel } from './Editorial.jsx';
 
 export function Hero() {
-  const { name, hero, monogram } = portfolio;
+  const { name, hero, role } = portfolio;
   return (
     <section id="inicio" aria-labelledby="hero-title" className="hero" tabIndex={-1}>
       <div className="shell hero-inner">
         <div className="hero-copy">
-          <div className="hero-in"><SectionLabel number="01">Portfólio pessoal <span className="intro-dash">—</span> Desenvolvimento de software</SectionLabel></div>
+          <p className="hero-role hero-in">{role}</p>
           <h1 className="hero-in" id="hero-title">{name.split(' ')[0]}<br /><em>{name.split(' ').slice(1).join(' ')}.</em></h1>
           <p className="hero-subtitle hero-in">{hero.headline}</p>
           <p className="hero-description hero-in">{hero.description}</p>
@@ -21,12 +21,10 @@ export function Hero() {
           <div className="portrait-frame">
             <div className="portrait-media">
               <Media image={hero.photo} cover={hero.cover} width={800} height={1000} eager />
-              {!hero.photo && <span className="portrait-mark" aria-hidden="true">{monogram}</span>}
             </div>
           </div>
-          <figcaption><span>01 / {hero.photo ? 'Retrato' : 'Estudo de luz'}</span><span>{name}</span></figcaption>
+          <figcaption>{hero.photo ? name : 'Estudo de luz e arquitetura'}</figcaption>
         </figure>
-        <a className="scroll-prompt" href="#sobre"><span className="scroll-circle"><ArrowDown size={15} aria-hidden="true" /></span> Rolar para explorar</a>
       </div>
     </section>
   );
@@ -48,10 +46,10 @@ export function About() {
           <div className="about-media">
             <Media image={about.photo} cover={about.cover} width={680} height={800} />
           </div>
-          <figcaption>{about.photo ? 'Retrato complementar' : '02 / Forma e textura'}</figcaption>
+          <figcaption>{about.photo ? 'Retrato complementar' : 'Estudo de forma e textura'}</figcaption>
         </figure>
         <div className="about-copy" data-reveal="slide">
-          <SectionLabel number="02">Sobre mim</SectionLabel>
+          <SectionLabel>Sobre mim</SectionLabel>
           <h2 id="about-title">Prazer, eu sou <em>Arthur.</em></h2>
           <p>{about.intro}</p>
           <p>{about.approach}</p>
@@ -71,7 +69,7 @@ export function Skills() {
     <section id="competencias" aria-labelledby="skills-title" className="skills section-space" tabIndex={-1}>
       <div className="shell">
         <div className="section-heading" data-reveal>
-          <div><SectionLabel number="03">Competências</SectionLabel><h2 id="skills-title">Tecnologias <em>e ferramentas.</em></h2></div>
+          <div><SectionLabel>Competências</SectionLabel><h2 id="skills-title">Tecnologias <em>e ferramentas.</em></h2></div>
           <p>Tecnologias que estudo e com as quais exploro diferentes etapas do desenvolvimento de software.</p>
         </div>
         <div className="skills-grid">

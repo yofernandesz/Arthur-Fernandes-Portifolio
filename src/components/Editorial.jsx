@@ -1,5 +1,5 @@
-export function SectionLabel({ number, children }) {
-  return <p className="section-label"><span>{number}</span><span aria-hidden="true" />{children}</p>;
+export function SectionLabel({ children }) {
+  return <p className="section-label">{children}</p>;
 }
 
 export function Media({ image, cover, width, height, eager = false }) {

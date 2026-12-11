@@ -15,14 +15,14 @@ function Project({ project, index }) {
         <figcaption>{image ? image.caption ?? name : 'Imagem conceitual'}</figcaption>
       </figure>
       <div className="project-content">
-        <p className="project-category"><span aria-hidden="true">{String(index + 1).padStart(2, '0')} / </span>{category}</p>
+        <p className="project-category">{category}</p>
         <h3 id={`project-${id}`}>{name}</h3>
         <p>{description}</p>
         {technologies.length > 0 && <ul className="tags" aria-label={`Tecnologias de ${name}`}>
           {technologies.map((technology) => <li key={technology}>{technology}</li>)}
         </ul>}
         {(demo || repository) && <div className="project-links">
-          {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label={`Ver demonstração de ${name} (nova aba)`}>
+          {demo && <a className="project-demo" href={demo} target="_blank" rel="noopener noreferrer" aria-label={`Ver demonstração de ${name} (nova aba)`}>
             Ver demonstração <ArrowUpRight size={16} aria-hidden="true" />
           </a>}
           {repository && <a href={repository} target="_blank" rel="noopener noreferrer" aria-label={`Repositório de ${name} (nova aba)`}>
@@ -61,7 +61,7 @@ export function Projects() {
     <section id="projetos" aria-labelledby="projects-title" className="projects section-space" tabIndex={-1}>
       <div className="shell">
         <div className="section-heading" data-reveal>
-          <div><SectionLabel number="04">Portfólio</SectionLabel><h2 id="projects-title">Projetos <em>selecionados.</em></h2></div>
+          <div><SectionLabel>Portfólio</SectionLabel><h2 id="projects-title">Projetos <em>selecionados.</em></h2></div>
           <p>Experimentos e aplicações em que exploro ideias de desenvolvimento web e mobile.</p>
         </div>
         <div className="projects-grid">

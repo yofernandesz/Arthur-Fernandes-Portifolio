@@ -14,8 +14,7 @@ const channels = [
 function ContactLinks() {
   return (
     <ul className="contact-links">
-      {channels.map(({ label, url, Icon: ChannelIcon }) => {
-        const Icon = ChannelIcon;
+      {channels.map(({ label, url, Icon }) => {
         const external = !url.startsWith('mailto:');
         return (
           <li key={label}>
@@ -36,9 +35,9 @@ export function Contact() {
   return (
     <section id="contato" aria-labelledby="contact-title" className="contact section-space" tabIndex={-1}>
       <div className="shell contact-inner" data-reveal>
-        <SectionLabel number="05">Contato</SectionLabel>
+        <SectionLabel>Contato</SectionLabel>
         <h2 id="contact-title">Vamos construir <em>algo juntos?</em></h2>
-        <p>Se você tem uma ideia, uma oportunidade ou quer conversar sobre tecnologia, entre em contato.</p>
+        <p>Encontre meus perfis para conversar sobre projetos e oportunidades.</p>
         <ContactLinks />
       </div>
     </section>
@@ -59,7 +58,6 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} {portfolio.name}. Todos os direitos reservados.</p>
-          <p lang="en">Designed &amp; Developed by {portfolio.name}.</p>
         </div>
       </div>
     </footer>
