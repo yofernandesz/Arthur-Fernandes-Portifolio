@@ -2,7 +2,7 @@
 
 ## Em desenvolvimento
 
-- Nova identidade em verde escuro, com tipografia de destaque e ações principais mais visíveis.
+- Nova identidade em azul-escuro, com tipografia de destaque e ações principais mais visíveis.
 - Cartões redesenhados para tecnologias e projetos, com destaque para a demonstração do BuscaGames.
 - Apresentação profissional e capturas do README atualizadas.
 
