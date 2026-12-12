@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/images/compartilhamento.jpg" width="900" alt="Monograma AF e assinatura Arthur Fernandes em uma composição de arquitetura e luz" />
+  <img src="docs/assets/desktop.webp" width="900" alt="Portfólio em azul-escuro no desktop, com o nome Arthur Fernandes e uma fotografia de arquitetura iluminada" />
 </p>
 
 <h1 align="center">Arthur Fernandes · Portfólio</h1>
@@ -19,9 +19,7 @@ O portfólio apresenta Arthur Fernandes, suas áreas de interesse e projetos com
 
 ## Demonstração visual
 
-Capturas do portfólio renderizado no Chromium.
-
-<img src="docs/assets/desktop.webp" width="900" alt="Portfólio em azul-escuro no desktop, com o nome Arthur Fernandes e uma fotografia de arquitetura iluminada" />
+A capa mostra a versão desktop do portfólio. A captura abaixo mostra a versão mobile.
 
 <details>
 <summary>Ver a versão mobile</summary>
