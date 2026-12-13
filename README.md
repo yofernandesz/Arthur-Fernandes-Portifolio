@@ -21,22 +21,24 @@
 | **Luminus** · [Capturas](#luminus) | Mede a iluminação em lux, registra o histórico da sessão e sugere atividades adequadas à luminosidade. | Android, Java, XML |
 | **SensoriAll** · [Capturas](#sensoriall) | Projeto acadêmico que monitora sensores do celular e explora a detecção de possíveis quedas. | Android, Kotlin, APIs REST |
 
+No portfólio, clique na capa ou abra a galeria e selecione uma miniatura para ampliar a captura. Para voltar ao projeto, use o botão de fechar ou pressione **Esc**. No README, as miniaturas abrem os arquivos de imagem.
+
 ### Luminus
 
 <p align="center">
-  <img src="public/images/projects/luminus/ambiente-escuro.webp" width="160" alt="Luminus em ambiente escuro, com leitura de 25 lux" />
-  <img src="public/images/projects/luminus/iluminacao-baixa.webp" width="160" alt="Luminus com iluminação baixa, com leitura de 180 lux" />
-  <img src="public/images/projects/luminus/iluminacao-moderada.webp" width="160" alt="Luminus com iluminação moderada, com leitura de 450 lux" />
-  <img src="public/images/projects/luminus/iluminacao-intensa.webp" width="160" alt="Luminus com iluminação intensa, com leitura de 1.200 lux" />
+  <a href="public/images/projects/luminus/ambiente-escuro.webp"><img src="public/images/projects/luminus/ambiente-escuro.webp" width="160" alt="Luminus em ambiente escuro, com leitura de 25 lux" /></a>
+  <a href="public/images/projects/luminus/iluminacao-baixa.webp"><img src="public/images/projects/luminus/iluminacao-baixa.webp" width="160" alt="Luminus com iluminação baixa, com leitura de 180 lux" /></a>
+  <a href="public/images/projects/luminus/iluminacao-moderada.webp"><img src="public/images/projects/luminus/iluminacao-moderada.webp" width="160" alt="Luminus com iluminação moderada, com leitura de 450 lux" /></a>
+  <a href="public/images/projects/luminus/iluminacao-intensa.webp"><img src="public/images/projects/luminus/iluminacao-intensa.webp" width="160" alt="Luminus com iluminação intensa, com leitura de 1.200 lux" /></a>
 </p>
 
 ### SensoriAll
 
 <p align="center">
-  <img src="public/images/projects/sensorial/protecao.webp" width="160" alt="Tela inicial do SensoriAll com o botão Ativar proteção" />
-  <img src="public/images/projects/sensorial/monitoramento-ativo.webp" width="160" alt="Painel do SensoriAll durante o monitoramento" />
-  <img src="public/images/projects/sensorial/graficos-de-sensores.webp" width="160" alt="Gráfico em tempo real do acelerômetro na aba Sensores" />
-  <img src="public/images/projects/sensorial/ajustes-de-protecao.webp" width="160" alt="Ajustes de proteção com opções da API Socorro" />
+  <a href="public/images/projects/sensorial/protecao.webp"><img src="public/images/projects/sensorial/protecao.webp" width="160" alt="Tela inicial do SensoriAll com o botão Ativar proteção" /></a>
+  <a href="public/images/projects/sensorial/monitoramento-ativo.webp"><img src="public/images/projects/sensorial/monitoramento-ativo.webp" width="160" alt="Painel do SensoriAll durante o monitoramento" /></a>
+  <a href="public/images/projects/sensorial/graficos-de-sensores.webp"><img src="public/images/projects/sensorial/graficos-de-sensores.webp" width="160" alt="Gráfico em tempo real do acelerômetro na aba Sensores" /></a>
+  <a href="public/images/projects/sensorial/ajustes-de-protecao.webp"><img src="public/images/projects/sensorial/ajustes-de-protecao.webp" width="160" alt="Ajustes de proteção com opções da API Socorro" /></a>
 </p>
 
 ## Portfólio no celular

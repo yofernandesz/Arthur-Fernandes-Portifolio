@@ -96,3 +96,51 @@ test('teclado, projetos e destinos externos', async ({ page }) => {
     expect(rel).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
   }
 });
+
+test('amplia as capas e miniaturas dos projetos Android no desktop e no celular', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./#projetos');
+
+  const luminus = page.getByRole('article', { name: 'Luminus' });
+  const cover = luminus.getByRole('button', { name: 'Ampliar Luminus · Iluminação moderada' });
+  const dialog = page.getByRole('dialog');
+  await cover.focus();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toHaveAccessibleName('Luminus · Iluminação moderada');
+  await expect(dialog.getByRole('button', { name: 'Fechar imagem ampliada' })).toBeFocused();
+  await expect(dialog.getByRole('img')).toHaveAttribute('src', await cover.locator('img').getAttribute('src'));
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(cover).toBeFocused();
+
+  await luminus.getByText('Ver telas do Luminus').click();
+  const luminusThumbnail = luminus.getByRole('button', { name: 'Ampliar Iluminação intensa' });
+  await luminusThumbnail.click();
+  await expect(dialog).toHaveAccessibleName('Iluminação intensa');
+  await page.keyboard.press('Escape');
+  await expect(luminusThumbnail).toBeFocused();
+
+  await page.setViewportSize({ width: 360, height: 780 });
+  const sensorial = page.getByRole('article', { name: 'SensoriAll' });
+  const sensorialCover = sensorial.getByRole('button', { name: 'Ampliar SensoriAll · Painel de proteção' });
+  const close = dialog.getByRole('button', { name: 'Fechar imagem ampliada' });
+  await sensorialCover.click();
+  await expect(dialog).toHaveAccessibleName('SensoriAll · Painel de proteção');
+  await close.click();
+  await expect(sensorialCover).toBeFocused();
+
+  await sensorial.getByText('Ver telas do SensoriAll').click();
+  const thumbnail = sensorial.getByRole('button', { name: 'Ampliar Gráficos de sensores' });
+  const thumbnailSize = await thumbnail.locator('img').boundingBox();
+  await thumbnail.click();
+  await expect(dialog).toHaveAccessibleName('Gráficos de sensores');
+  const enlarged = dialog.getByRole('img');
+  await expect(enlarged).toBeVisible();
+  const enlargedSize = await enlarged.boundingBox();
+  expect(enlargedSize.width).toBeGreaterThan(thumbnailSize.width);
+  expect(enlargedSize.x + enlargedSize.width).toBeLessThanOrEqual(360);
+  expect(enlargedSize.y + enlargedSize.height).toBeLessThanOrEqual(780);
+  await close.click();
+  await expect(dialog).toBeHidden();
+  await expect(thumbnail).toBeFocused();
+});

@@ -7,6 +7,7 @@
 - Apresentação profissional e capturas do README atualizadas.
 - Capturas reais do Luminus em quatro níveis de iluminação e inclusão do aplicativo Android SensoriAll na galeria e no README.
 - Galeria do SensoriAll com capturas do painel de proteção, do monitoramento ativo, dos gráficos de sensores e dos ajustes da API Socorro.
+- Visualização ampliada das capas e capturas do Luminus e do SensoriAll, com abertura por clique ou teclado.
 
 ## 1.0.0
 

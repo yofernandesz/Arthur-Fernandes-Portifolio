@@ -321,6 +321,32 @@ figcaption {
   background: var(--canvas);
 }
 .project-featured { border-color: #5979a6; }
+.project-enlarge {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: zoom-in;
+}
+.project-enlarge-icon {
+  display: grid;
+  position: absolute;
+  right: .45rem;
+  bottom: .45rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--canvas);
+}
+.project-enlarge:hover .project-enlarge-icon, .project-enlarge:focus-visible .project-enlarge-icon {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
 .project-image {
   aspect-ratio: 3 / 2;
   overflow: hidden;
@@ -397,6 +423,45 @@ figcaption {
 .project-screens-grid-portrait { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .project-screens-grid img { height: auto; border: 1px solid var(--line); }
 .project-screens-grid figcaption { padding-top: .45rem; letter-spacing: .075em; }
+html:has(.project-preview[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.project-preview {
+  width: min(34rem, calc(100% - 1rem));
+  max-height: calc(100dvh - 1rem);
+  padding: clamp(.75rem, 2vw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.project-preview::backdrop { background: #050a13d9; }
+.project-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .65rem;
+}
+.project-preview-header h2 { font-size: 1rem; }
+.project-preview-header button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.project-preview-header button:hover { color: var(--accent-text); }
+.project-preview img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 6rem);
+  margin-inline: auto;
+  border-radius: .45rem;
+}
 .contact-inner {
   padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1rem, 4vw, 3rem);
   border: 1px solid #4f6e9b;

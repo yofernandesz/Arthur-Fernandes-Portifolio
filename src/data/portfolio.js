@@ -74,6 +74,7 @@ export const portfolio = {
       challenge: 'Transformar a leitura do sensor de luz em informação fácil de interpretar.',
       solution: 'Um painel mostra a leitura em tempo real, classifica a iluminação e reúne histórico e estatísticas da sessão.',
       technologies: ['Android', 'Java', 'XML'],
+      enlargeScreenshots: true,
       image: {
         src: '/images/projects/luminus/iluminacao-moderada.webp',
         alt: 'Luminus medindo 450 lux e sugerindo leitura, estudo e desenho.',
@@ -114,6 +115,7 @@ export const portfolio = {
       challenge: 'Usar dados de movimento e do ambiente para distinguir possíveis quedas de movimentos cotidianos.',
       solution: 'O aplicativo combina sinais dos sensores, exibe gráficos em tempo real e permite cancelar o alerta antes de registrar o evento na API Socorro, quando o envio automático está habilitado.',
       technologies: ['Android', 'Kotlin', 'APIs REST'],
+      enlargeScreenshots: true,
       image: {
         src: '/images/projects/sensorial/protecao.webp',
         alt: 'Tela inicial do SensoriAll, com a opção Ativar proteção e o painel de sensores locais.',
