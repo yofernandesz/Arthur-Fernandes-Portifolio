@@ -25,7 +25,7 @@ test('build carrega imagens e fontes com CSP e sem erros no console', async ({ p
     await document.fonts.ready;
     return elements.map((element) => new URL(element.currentSrc).pathname);
   });
-  expect(images).toHaveLength(10);
+  expect(images).toHaveLength(13);
   expect(images.every((path) => path.startsWith(`${basePath}images/`))).toBeTruthy();
   await expect.poll(() => page.evaluate(() => document.fonts.check('16px Inter'))).toBeTruthy();
   expect(errors).toEqual([]);
@@ -83,6 +83,10 @@ test('teclado, projetos e destinos externos', async ({ page }) => {
   const sensorial = page.getByRole('article', { name: 'SensoriAll' });
   await expect(sensorial.getByRole('img', { name: /Ativar proteção/ })).toBeVisible();
   await expect(sensorial.getByText('Kotlin')).toBeVisible();
+  await sensorial.getByText('Ver telas do SensoriAll').click();
+  const sensorialScreens = sensorial.locator('.project-screens');
+  await expect(sensorialScreens.getByRole('img')).toHaveCount(3);
+  await expect(sensorialScreens.getByText('Gráficos de sensores')).toBeVisible();
 
   const external = page.locator('a[target="_blank"]');
   for (const link of await external.all()) {

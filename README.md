@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | **BuscaGames** · [Demo](https://busca-games.vercel.app) · [Código](https://github.com/yofernandesz/BuscaGames) | Catálogo de jogos com avaliações, biblioteca pessoal e uma roleta para escolher o próximo jogo. | React, Vite, Node.js |
 | **Luminus** · [Capturas](#luminus) | Mede a iluminação em lux, registra o histórico da sessão e sugere atividades adequadas à luminosidade. | Android, Java, XML |
-| **SensoriAll** · [Captura](#sensoriall) | Projeto acadêmico que monitora sensores do celular e explora a detecção de possíveis quedas. | Android, Kotlin, APIs REST |
+| **SensoriAll** · [Capturas](#sensoriall) | Projeto acadêmico que monitora sensores do celular e explora a detecção de possíveis quedas. | Android, Kotlin, APIs REST |
 
 ### Luminus
 
@@ -33,7 +33,10 @@
 ### SensoriAll
 
 <p align="center">
-  <img src="public/images/projects/sensorial/protecao.webp" width="200" alt="Tela inicial do SensoriAll com o botão Ativar proteção e o painel de sensores locais" />
+  <img src="public/images/projects/sensorial/protecao.webp" width="160" alt="Tela inicial do SensoriAll com o botão Ativar proteção" />
+  <img src="public/images/projects/sensorial/monitoramento-ativo.webp" width="160" alt="Painel do SensoriAll durante o monitoramento" />
+  <img src="public/images/projects/sensorial/graficos-de-sensores.webp" width="160" alt="Gráfico em tempo real do acelerômetro na aba Sensores" />
+  <img src="public/images/projects/sensorial/ajustes-de-protecao.webp" width="160" alt="Ajustes de proteção com opções da API Socorro" />
 </p>
 
 ## Portfólio no celular

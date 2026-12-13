@@ -122,6 +122,29 @@ export const portfolio = {
         height: 1200,
         screenshot: true,
       },
+      screenshots: [
+        {
+          src: '/images/projects/sensorial/monitoramento-ativo.webp',
+          alt: 'Painel com monitoramento ativo, tempo de proteção e a opção Pausar proteção.',
+          caption: 'Monitoramento ativo',
+          width: 540,
+          height: 1200,
+        },
+        {
+          src: '/images/projects/sensorial/graficos-de-sensores.webp',
+          alt: 'Aba Sensores com o gráfico em tempo real das leituras do acelerômetro.',
+          caption: 'Gráficos de sensores',
+          width: 540,
+          height: 1200,
+        },
+        {
+          src: '/images/projects/sensorial/ajustes-de-protecao.webp',
+          alt: 'Ajustes de proteção com as opções de envio e consulta de registros da API Socorro.',
+          caption: 'Ajustes de proteção',
+          width: 540,
+          height: 1200,
+        },
+      ],
     },
   ],
   contact: {
