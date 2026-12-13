@@ -25,7 +25,7 @@ test('build carrega imagens e fontes com CSP e sem erros no console', async ({ p
     await document.fonts.ready;
     return elements.map((element) => new URL(element.currentSrc).pathname);
   });
-  expect(images).toHaveLength(6);
+  expect(images).toHaveLength(10);
   expect(images.every((path) => path.startsWith(`${basePath}images/`))).toBeTruthy();
   await expect.poll(() => page.evaluate(() => document.fonts.check('16px Inter'))).toBeTruthy();
   expect(errors).toEqual([]);
@@ -52,8 +52,10 @@ test('menu mobile navega sem overflow e fecha com Escape', async ({ page }) => {
 test('teclado, projetos e destinos externos', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./');
+  const skipLink = page.getByRole('link', { name: 'Pular para o conteúdo' });
+  await expect(skipLink).toBeAttached();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Pular para o conteúdo' })).toBeFocused();
+  await expect(skipLink).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
   await page.getByRole('link', { name: 'Explorar projetos' }).click();
@@ -65,13 +67,22 @@ test('teclado, projetos e destinos externos', async ({ page }) => {
   await expect(details).toHaveAttribute('open', '');
   await expect(page.getByText('Reunir descoberta de jogos', { exact: false })).toBeVisible();
 
-  const screens = page.locator('#projetos .project-screens');
+  const screens = page.getByRole('article', { name: 'BuscaGames' }).locator('.project-screens');
   await expect(screens).not.toHaveAttribute('open');
   await screens.getByText('Ver telas do BuscaGames').focus();
   await page.keyboard.press('Enter');
   await expect(screens).toHaveAttribute('open', '');
   await expect(screens.getByRole('img')).toHaveCount(2);
   await expect(screens.getByText('Catálogo no celular')).toBeVisible();
+
+  const luminus = page.getByRole('article', { name: 'Luminus' });
+  await expect(luminus.getByRole('img', { name: /medindo 450 lux/ })).toBeVisible();
+  await luminus.getByText('Ver telas do Luminus').click();
+  await expect(luminus.locator('.project-screens').getByRole('img')).toHaveCount(3);
+
+  const sensorial = page.getByRole('article', { name: 'SensoriAll' });
+  await expect(sensorial.getByRole('img', { name: /Ativar proteção/ })).toBeVisible();
+  await expect(sensorial.getByText('Kotlin')).toBeVisible();
 
   const external = page.locator('a[target="_blank"]');
   for (const link of await external.all()) {

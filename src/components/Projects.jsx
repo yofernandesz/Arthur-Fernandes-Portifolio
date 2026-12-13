@@ -4,12 +4,13 @@ import { Media, SectionLabel } from './Editorial.jsx';
 
 function Project({ project, index }) {
   const { id, name, description, category, technologies, challenge, solution, featured, image, cover, screenshots, demo, repository } = project;
+  const portraitScreen = image?.screenshot && image.height > image.width;
 
   return (
     <article className={`project${featured ? ' project-featured' : ''}`} aria-labelledby={`project-${id}`}
       data-reveal style={{ '--delay': `${index % 3 * 90}ms` }}>
       <figure className="project-figure">
-        <div className={`project-image${image?.screenshot ? ' project-image-screen' : ''}`}>
+        <div className={`project-image${image?.screenshot ? ' project-image-screen' : ''}${portraitScreen ? ' project-image-portrait' : ''}`}>
           <Media image={image} cover={cover} width={1040} height={693} />
         </div>
         <figcaption>{image ? image.caption ?? name : 'Imagem conceitual'}</figcaption>
@@ -41,7 +42,7 @@ function Project({ project, index }) {
         {screenshots?.length > 0 && (
           <details className="project-details project-screens">
             <summary>Ver telas do {name}</summary>
-            <div className="project-screens-grid">
+            <div className={`project-screens-grid${portraitScreen ? ' project-screens-grid-portrait' : ''}`}>
               {screenshots.map((screenshot) => (
                 <figure key={screenshot.src}>
                   <Media image={screenshot} />

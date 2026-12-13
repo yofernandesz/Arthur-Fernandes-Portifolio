@@ -5,6 +5,7 @@
 - Nova identidade em azul-escuro, com tipografia de destaque e ações principais mais visíveis.
 - Cartões redesenhados para tecnologias e projetos, com destaque para a demonstração do BuscaGames.
 - Apresentação profissional e capturas do README atualizadas.
+- Capturas reais do Luminus em quatro níveis de iluminação e inclusão do aplicativo Android SensoriAll na galeria e no README.
 
 ## 1.0.0
 
@@ -13,4 +14,4 @@
 - Animações sensíveis à preferência de movimento reduzido e navegação por teclado.
 - Build estático com suporte a domínio raiz e prefixos de GitHub Pages, fontes locais e política de conteúdo em produção.
 - Validação automatizada de lint, dependências, credenciais e comportamento no Chromium.
-- Retratos, alguns contatos e materiais de Luminus aguardam conteúdo definitivo. Os campos ficam em `src/data/portfolio.js`.
+- Retratos e alguns contatos aguardam conteúdo definitivo. Os campos ficam em `src/data/portfolio.js`.

@@ -13,13 +13,30 @@
   <a href="https://github.com/yofernandesz/Arthur-Fernandes-Portifolio/actions/workflows/ci.yml"><img src="https://github.com/yofernandesz/Arthur-Fernandes-Portifolio/actions/workflows/ci.yml/badge.svg?branch=main" alt="Status do GitHub Actions na main" /></a>
 </p>
 
-## Sobre o projeto
+## Projetos do portfólio
 
-O portfólio apresenta Arthur Fernandes, suas áreas de interesse e projetos como **BuscaGames**, plataforma de descoberta de jogos, e **Luminus**, projeto Android voltado à medição de luminosidade. A navegação reúne apresentação, tecnologias, galeria e contatos em uma única página. A interface usa tons de azul-escuro e destaca a demonstração e as capturas reais do BuscaGames. O site inclui indicador de seção, menu mobile, navegação por teclado e animações que respeitam a preferência por movimento reduzido.
+| Projeto | O que faz | Tecnologias |
+| --- | --- | --- |
+| **BuscaGames** · [Demo](https://busca-games.vercel.app) · [Código](https://github.com/yofernandesz/BuscaGames) | Catálogo de jogos com avaliações, biblioteca pessoal e uma roleta para escolher o próximo jogo. | React, Vite, Node.js |
+| **Luminus** · [Capturas](#luminus) | Mede a iluminação em lux, registra o histórico da sessão e sugere atividades adequadas à luminosidade. | Android, Java, XML |
+| **SensoriAll** · [Captura](#sensoriall) | Projeto acadêmico que monitora sensores do celular e explora a detecção de possíveis quedas. | Android, Kotlin, APIs REST |
 
-## Demonstração visual
+### Luminus
 
-A capa mostra a versão desktop do portfólio. A captura abaixo mostra a versão mobile.
+<p align="center">
+  <img src="public/images/projects/luminus/ambiente-escuro.webp" width="160" alt="Luminus em ambiente escuro, com leitura de 25 lux" />
+  <img src="public/images/projects/luminus/iluminacao-baixa.webp" width="160" alt="Luminus com iluminação baixa, com leitura de 180 lux" />
+  <img src="public/images/projects/luminus/iluminacao-moderada.webp" width="160" alt="Luminus com iluminação moderada, com leitura de 450 lux" />
+  <img src="public/images/projects/luminus/iluminacao-intensa.webp" width="160" alt="Luminus com iluminação intensa, com leitura de 1.200 lux" />
+</p>
+
+### SensoriAll
+
+<p align="center">
+  <img src="public/images/projects/sensorial/protecao.webp" width="200" alt="Tela inicial do SensoriAll com o botão Ativar proteção e o painel de sensores locais" />
+</p>
+
+## Portfólio no celular
 
 <details>
 <summary>Ver a versão mobile</summary>
