@@ -49,7 +49,7 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm test
       - name: Preparar artefato para GitHub Pages
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.PAGES_PUBLICATION_ENABLED == 'true' && vars.PORTFOLIO_URL != ''
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.PAGES_PUBLICATION_ENABLED == 'true' && vars.PORTFOLIO_URL != ''
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: dist
@@ -57,7 +57,7 @@ jobs:
 
   pages:
     name: Publicar no GitHub Pages
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.PAGES_PUBLICATION_ENABLED == 'true' && vars.PORTFOLIO_URL != ''
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.PAGES_PUBLICATION_ENABLED == 'true' && vars.PORTFOLIO_URL != ''
     needs: validate
     runs-on: ubuntu-24.04
     timeout-minutes: 10
