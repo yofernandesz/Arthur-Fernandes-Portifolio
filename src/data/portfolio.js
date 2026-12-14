@@ -150,8 +150,8 @@ export const portfolio = {
     },
   ],
   contact: {
-    email: '',
-    linkedin: '',
+    email: 'arthurfernandesdev@outlook.com',
+    linkedin: 'https://www.linkedin.com/in/arthur-fernandes-549a72314/',
     instagram: '',
     github: 'https://github.com/yofernandesz',
   },
