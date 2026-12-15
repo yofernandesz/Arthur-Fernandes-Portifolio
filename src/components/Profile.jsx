@@ -31,7 +31,7 @@ export function Hero() {
 }
 
 export function About() {
-  const { about } = portfolio;
+  const { about, name } = portfolio;
   const facts = [
     ['Interesses', about.interests],
     ['Objetivos', about.goals],
@@ -46,7 +46,7 @@ export function About() {
           <div className="about-media">
             <Media image={about.photo} cover={about.cover} width={680} height={800} />
           </div>
-          <figcaption>{about.photo ? 'Retrato complementar' : 'Estudo de forma e textura'}</figcaption>
+          <figcaption>{about.photo ? name : 'Estudo de forma e textura'}</figcaption>
         </figure>
         <div className="about-copy" data-reveal="slide">
           <SectionLabel>Sobre mim</SectionLabel>

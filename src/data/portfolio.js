@@ -20,7 +20,7 @@ export const portfolio = {
     goals: 'Aprofundar meus conhecimentos e colaborar em projetos com problemas reais para resolver.',
     education: '',
     experience: '',
-    photo: null,
+    photo: { src: '/images/profile/arthur-fernandes.webp', alt: 'Arthur Fernandes em um mirante à beira-mar', width: 960, height: 1280 },
     cover: '/images/profile/detalhe.webp',
   },
   skills: [
