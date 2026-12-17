@@ -10,7 +10,7 @@ export const portfolio = {
   hero: {
     headline: 'Desenvolvimento web e mobile, com foco na experiência de uso.',
     description: 'Explore três projetos: o catálogo de jogos BuscaGames, o medidor de luz Luminus e o aplicativo de sensores SensoriAll.',
-    photo: null,
+    photo: { src: '/images/profile/retrato-corporativo.webp', alt: 'Arthur Fernandes de terno preto, em fundo marrom', width: 1672, height: 941 },
     cover: '/images/profile/arquitetura.webp',
   },
   about: {
