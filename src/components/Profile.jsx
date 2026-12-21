@@ -1,4 +1,8 @@
-import { ArrowDownRight, ArrowUpRight, Cloud, CodeXml, Database, GitBranch, LayoutPanelTop } from 'lucide-react';
+import {
+  ArrowDownRight, ArrowUpRight, Atom, Braces, Cloud, CodeXml, Coffee, Database,
+  FileCode, GitBranch, Github, Globe, HardDrive, LayoutPanelTop, Leaf, Lightbulb,
+  Network, Palette, Server, Settings, Terminal, Triangle, Workflow, Zap,
+} from 'lucide-react';
 import { portfolio } from '../data/portfolio.js';
 import { Media, SectionLabel } from './Editorial.jsx';
 
@@ -63,19 +67,30 @@ export function About() {
 }
 
 const skillIcons = { layout: LayoutPanelTop, code: CodeXml, database: Database, branch: GitBranch, cloud: Cloud };
-const skillEmojis = {
-  JavaScript: '✨',
-  Django: '🌐',
-  Python: '🐍',
-  Java: '☕',
-  PHP: '🐘',
-  'C++': '⚙️',
-  SQLite: '📁',
-  MySQL: '🐬',
-  Supabase: '⚡',
-  MongoDB: '🍃',
-  NeonDB: '💡',
-};
+const technologyIcons = new Map([
+  ['React', Atom],
+  ['Vite', Zap],
+  ['JavaScript', Braces],
+  ['HTML', FileCode],
+  ['CSS', Palette],
+  ['Django', Globe],
+  ['Python', Terminal],
+  ['Java', Coffee],
+  ['PHP', CodeXml],
+  ['C++', Settings],
+  ['Node.js', Server],
+  ['APIs REST', Network],
+  ['SQLite', HardDrive],
+  ['MySQL', Database],
+  ['Supabase', Zap],
+  ['MongoDB', Leaf],
+  ['NeonDB', Lightbulb],
+  ['Git', GitBranch],
+  ['GitHub', Github],
+  ['GitHub Actions', Workflow],
+  ['AWS', Cloud],
+  ['Vercel', Triangle],
+]);
 
 export function Skills() {
   return (
@@ -93,12 +108,15 @@ export function Skills() {
                 <Icon size={23} strokeWidth={1.4} aria-hidden="true" />
                 <h3>{group}</h3>
                 <ul className="tags">
-                  {items.map((item) => (
-                    <li key={item}>
-                      {skillEmojis[item] && <span className="skill-emoji" aria-hidden="true">{skillEmojis[item]}</span>}
-                      {item}
-                    </li>
-                  ))}
+                  {items.map((item) => {
+                    const TechnologyIcon = technologyIcons.get(item) ?? Icon;
+                    return (
+                      <li key={item}>
+                        <TechnologyIcon size={14} aria-hidden="true" />
+                        {item}
+                      </li>
+                    );
+                  })}
                 </ul>
               </article>
             );
