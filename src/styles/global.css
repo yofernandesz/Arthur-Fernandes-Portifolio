@@ -307,6 +307,7 @@ figcaption {
 }
 .skill-group > svg { color: var(--accent); display: block; }
 .skill-group h3 { margin: .75rem 0; font: 500 1.38rem/1.14 var(--serif); letter-spacing: -.03em; }
+.skill-emoji { margin-inline-end: .3em; font-size: .9em; }
 .tags { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; }
 .tags li {
   padding: .32rem .57rem;
@@ -599,7 +600,7 @@ noscript:empty { display: none; }
   }
   .scroll-nav a:hover { background: var(--surface); color: var(--ink); }
   .scroll-nav a[aria-current] { background: var(--accent); color: var(--accent-ink); }
-  .skills-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .skills-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .footer-top { grid-template-columns: 1fr 1.4fr auto 44px; gap: 2rem; }
   .footer-top > .contact-links, .back-top { grid-area: auto; }
 }

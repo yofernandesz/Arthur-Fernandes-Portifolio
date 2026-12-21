@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Cloud, CodeXml, GitBranch, LayoutPanelTop } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Cloud, CodeXml, Database, GitBranch, LayoutPanelTop } from 'lucide-react';
 import { portfolio } from '../data/portfolio.js';
 import { Media, SectionLabel } from './Editorial.jsx';
 
@@ -62,7 +62,20 @@ export function About() {
   );
 }
 
-const skillIcons = { layout: LayoutPanelTop, code: CodeXml, branch: GitBranch, cloud: Cloud };
+const skillIcons = { layout: LayoutPanelTop, code: CodeXml, database: Database, branch: GitBranch, cloud: Cloud };
+const skillEmojis = {
+  JavaScript: '✨',
+  Django: '🌐',
+  Python: '🐍',
+  Java: '☕',
+  PHP: '🐘',
+  'C++': '⚙️',
+  SQLite: '📁',
+  MySQL: '🐬',
+  Supabase: '⚡',
+  MongoDB: '🍃',
+  NeonDB: '💡',
+};
 
 export function Skills() {
   return (
@@ -79,7 +92,14 @@ export function Skills() {
               <article className="skill-group" key={group} data-reveal style={{ '--delay': `${index * 65}ms` }}>
                 <Icon size={23} strokeWidth={1.4} aria-hidden="true" />
                 <h3>{group}</h3>
-                <ul className="tags">{items.map((item) => <li key={item}>{item}</li>)}</ul>
+                <ul className="tags">
+                  {items.map((item) => (
+                    <li key={item}>
+                      {skillEmojis[item] && <span className="skill-emoji" aria-hidden="true">{skillEmojis[item]}</span>}
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </article>
             );
           })}
