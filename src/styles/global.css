@@ -311,7 +311,8 @@ figcaption {
 .skill-group:hover, .project:hover { border-color: #7597c8; }
 .skill-group > svg { color: var(--accent); display: block; }
 .skill-group h3 { margin: .75rem 0; font: 500 1.38rem/1.14 var(--serif); letter-spacing: -.03em; }
-.skill-emoji { margin-inline-end: .3em; font-size: .9em; }
+.skill-group .tags li { display: inline-flex; align-items: center; gap: .35em; }
+.skill-group .tags svg { flex: none; }
 .tags { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; }
 .tags li {
   padding: .32rem .57rem;
