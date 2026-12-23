@@ -2,6 +2,8 @@
 
 ## Em desenvolvimento
 
+- Refinamento visual da tipografia, das grades de tecnologias e projetos, dos contatos e do rodapé em todos os tamanhos de tela.
+- Transições suaves nos detalhes dos projetos e na imagem ampliada, desativadas com movimento reduzido.
 - Nova identidade em azul-escuro, com tipografia de destaque e ações principais mais visíveis.
 - Cartões redesenhados para tecnologias e projetos, com destaque para a demonstração do BuscaGames.
 - Apresentação profissional e capturas do README atualizadas.

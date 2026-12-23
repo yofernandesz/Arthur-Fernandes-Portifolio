@@ -12,13 +12,32 @@
   .will-reveal {
     opacity: 0;
     transform: translate3d(0, 1.25rem, 0);
-    transition: opacity 630ms var(--ease), transform 630ms var(--ease);
-    transition-delay: var(--delay, 0ms);
+    transition: opacity 630ms var(--ease) var(--delay, 0ms), transform 630ms var(--ease) var(--delay, 0ms), border-color 300ms;
   }
   .will-reveal[data-reveal="slide"] { transform: translate3d(.9rem, 0, 0); }
   .will-reveal.is-visible, .will-reveal:focus-within { opacity: 1; transform: none; }
   .will-reveal:focus-within { transition-delay: 0ms; }
   .is-visible[data-reveal="image"] .about-media { animation: unmask 760ms var(--ease) both; }
+
+  .project-details { interpolate-size: allow-keywords; }
+  .project-details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    opacity: 0;
+    transition: block-size 380ms var(--ease), opacity 380ms var(--ease), content-visibility 380ms allow-discrete;
+  }
+  .project-details[open]::details-content { block-size: auto; opacity: 1; }
+
+  .project-preview[open] { animation: preview 320ms var(--ease); }
+  .project-preview[open]::backdrop { animation: fade 320ms var(--ease); }
+
+  @keyframes preview {
+    from { opacity: 0; transform: translateY(.75rem) scale(.98); }
+  }
+
+  @keyframes fade {
+    from { opacity: 0; }
+  }
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(1.05rem); }
