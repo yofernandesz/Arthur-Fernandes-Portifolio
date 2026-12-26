@@ -4,7 +4,7 @@
 
 - Identidade em azul e branco com um tom por seção: abertura e projetos em azul-escuro, Sobre mim e Competências em branco e contato em azul-claro.
 - Abertura com retrato em fundo azul, luz que acompanha o cursor e enquadramento próprio para celular.
-- Competências em índice tipográfico, com atalhos para os projetos em que cada tecnologia foi usada.
+- Competências em faixas que deslizam em sentidos alternados e se dissolvem nas bordas, com arraste, botão para parar e atalhos para os projetos.
 - Projetos com interações próprias: profundidade no BuscaGames, controle de luz no Luminus e inclinação no SensoriAll.
 - Menu mobile em tela cheia, botão para copiar o e-mail e índice lateral com nomes das seções.
 - Pré-carregamento do retrato e da fonte de destaque.

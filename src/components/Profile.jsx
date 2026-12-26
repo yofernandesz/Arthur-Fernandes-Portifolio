@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { portfolio } from '../data/portfolio.js';
 import { pointerLight } from '../lib/visual.js';
 import { Media } from './Editorial.jsx';
@@ -56,40 +56,6 @@ export function About() {
           <dl className="about-facts" data-reveal>
             {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Skills() {
-  return (
-    <section id="competencias" aria-labelledby="skills-title" className="skills theme-light section-space" tabIndex={-1}>
-      <div className="shell">
-        <div className="section-heading" data-reveal>
-          <h2 id="skills-title">Tecnologias e ferramentas</h2>
-          <p>Tecnologias que estudo e com as quais exploro diferentes etapas do desenvolvimento de software. As que trazem o nome de um projeto levam até ele.</p>
-        </div>
-        <div className="skill-index">
-          {portfolio.skills.map(({ group, items }) => (
-            <div className="skill-group" key={group} data-reveal>
-              <h3>{group}</h3>
-              <ul>
-                {items.map((item, index) => {
-                  const project = portfolio.projects.find(({ technologies }) => technologies.includes(item));
-                  return (
-                    <li key={item} style={{ '--i': index }}>
-                      {project ? (
-                        <a href={`#project-${project.id}`} aria-label={`${item}, usado em ${project.name}`}>
-                          {item}<small>{project.name} <ArrowUpRight size={12} aria-hidden="true" /></small>
-                        </a>
-                      ) : item}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
         </div>
       </div>
     </section>

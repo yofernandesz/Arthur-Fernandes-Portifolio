@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Header, ScrollNavigation } from './components/Header.jsx';
-import { About, Hero, Skills } from './components/Profile.jsx';
+import { About, Hero } from './components/Profile.jsx';
+import { Skills } from './components/Skills.jsx';
 import { Projects } from './components/Projects.jsx';
 import { Contact, Footer } from './components/Contact.jsx';
 import { sections } from './data/portfolio.js';

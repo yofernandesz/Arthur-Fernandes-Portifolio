@@ -109,9 +109,41 @@ test('controle de luz troca a captura do Luminus e competências levam ao projet
   await page.keyboard.press('Home');
   await expect(luminus.locator('.project-stage').getByRole('img')).toHaveAttribute('src', /ambiente-escuro/);
 
-  await page.getByRole('link', { name: 'React, usado em BuscaGames' }).click();
+  await page.getByRole('link', { name: /^React ?, usado em BuscaGames/ }).click();
   await expect(page).toHaveURL(/#project-buscagames$/);
   await expect(page.getByRole('heading', { name: 'BuscaGames' })).toBeInViewport();
+});
+
+test('faixas de competências se movem em sentidos opostos e podem ser paradas', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./#competencias');
+  const tracks = page.locator('.skill-track');
+  await page.locator('.skill-group').nth(1).scrollIntoViewIfNeeded();
+  // Poucas cópias bastam: a faixa não pode crescer com o próprio conteúdo.
+  expect(await tracks.nth(1).locator('ul').count()).toBeLessThan(5);
+  const shift = (index) => tracks.nth(index).evaluate(async (track) => {
+    const x = () => new DOMMatrix(getComputedStyle(track).transform).e;
+    const width = track.firstElementChild.getBoundingClientRect().width;
+    const start = x();
+    await new Promise((resolve) => { setTimeout(resolve, 500); });
+    // Desconta a volta do laço quando ela acontece durante a medição.
+    return ((x() - start + width * 1.5) % width) - width / 2;
+  });
+  expect(await shift(0)).toBeLessThan(-1);
+  expect(await shift(1)).toBeGreaterThan(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+
+  const link = page.getByRole('link', { name: /^APIs REST ?, usado em SensoriAll/ });
+  await page.getByRole('link', { name: /^Node.js ?, usado em BuscaGames/ }).focus();
+  await page.keyboard.press('Tab');
+  await expect(link).toBeFocused();
+  await expect(link).toBeInViewport({ ratio: 1 });
+
+  await page.getByRole('button', { name: 'Parar e ver a lista' }).click();
+  await expect(tracks.first().locator('ul')).toHaveCount(1);
+  await expect(tracks.first()).toHaveCSS('transform', 'none');
+  await expect(page.getByRole('button', { name: 'Retomar movimento' })).toBeVisible();
 });
 
 test('não há rolagem horizontal entre 320 e 2560 px', async ({ page }) => {
