@@ -1,27 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, GitBranch, X, ZoomIn } from 'lucide-react';
+import { ArrowUpRight, GitBranch, X } from 'lucide-react';
 import { portfolio } from '../data/portfolio.js';
 import { pointerLight, preloadMedia } from '../lib/visual.js';
+import { CupStage } from './CupStage.jsx';
 import { Media } from './Editorial.jsx';
+import { GiftStage } from './GiftStage.jsx';
+import { ProjectMedia } from './ProjectMedia.jsx';
 
 const isPortrait = (image) => image?.height > image?.width;
 
-function ProjectMedia({ image, cover, className, onPreview }) {
-  const media = <Media key={image?.src} image={image} cover={cover} width={1040} height={693} />;
-
-  if (!onPreview || !image) {
-    return className ? <div className={className}>{media}</div> : media;
-  }
-
-  return (
-    <button className={`project-enlarge${className ? ` ${className}` : ''}`} type="button"
-      aria-label={`Ampliar ${image.caption}`} aria-haspopup="dialog"
-      onClick={(event) => onPreview(image, event.currentTarget)}>
-      {media}
-      <span className="project-enlarge-icon" aria-hidden="true"><ZoomIn size={18} /></span>
-    </button>
-  );
-}
+// Palcos com interação própria, escolhidos pelo campo `stage` do projeto.
+const stages = { cup: CupStage, gift: GiftStage };
 
 // O visitante muda a luz do ambiente e vê a captura real correspondente do aplicativo.
 function LightControl({ levels, level, onChange }) {
@@ -43,24 +32,33 @@ function LightControl({ levels, level, onChange }) {
   );
 }
 
-function Project({ project, onPreview }) {
-  const { id, name, description, category, technologies, challenge, solution, featured, image, cover, screenshots = [], demo, repository } = project;
+function ProjectStage({ project, onPreview }) {
+  const { image, cover, screenshots = [] } = project;
   const levels = [image, ...screenshots].filter((item) => item?.lux).sort((a, b) => a.lux - b.lux);
   const [level, setLevel] = useState(() => levels.indexOf(image));
   const shown = levels[level] ?? image;
   const companion = screenshots.find((item) => item.companion);
 
   return (
+    <figure className="project-figure" data-reveal="stage">
+      <div className="project-stage" style={levels.length ? { '--light': level / (levels.length - 1) } : undefined} {...pointerLight}>
+        <ProjectMedia image={shown} cover={cover} onPreview={onPreview}
+          className={`project-image${isPortrait(image) ? ' project-image-portrait' : ''}`} />
+        {companion && <div className="project-companion"><Media image={{ ...companion, alt: '' }} /></div>}
+      </div>
+      {levels.length > 1 && <LightControl levels={levels} level={level} onChange={setLevel} />}
+      {!image && <figcaption>Imagem conceitual</figcaption>}
+    </figure>
+  );
+}
+
+function Project({ project, onPreview }) {
+  const { id, name, description, category, technologies, challenge, solution, featured, screenshots = [], demo, repository } = project;
+  const Stage = stages[project.stage] ?? ProjectStage;
+
+  return (
     <article className={`project project-${id}${featured ? ' project-featured' : ''}`} aria-labelledby={`project-${id}`}>
-      <figure className="project-figure" data-reveal="stage">
-        <div className="project-stage" style={levels.length ? { '--light': level / (levels.length - 1) } : undefined} {...pointerLight}>
-          <ProjectMedia image={shown} cover={cover} onPreview={onPreview}
-            className={`project-image${isPortrait(image) ? ' project-image-portrait' : ''}`} />
-          {companion && <div className="project-companion"><Media image={{ ...companion, alt: '' }} /></div>}
-        </div>
-        {levels.length > 1 && <LightControl levels={levels} level={level} onChange={setLevel} />}
-        {!image && <figcaption>Imagem conceitual</figcaption>}
-      </figure>
+      <Stage project={project} onPreview={onPreview} />
       <div className="project-content" data-reveal>
         <div className="project-summary">
           <h3 id={`project-${id}`} tabIndex={-1}>{name}</h3>
@@ -91,7 +89,7 @@ function Project({ project, onPreview }) {
           {screenshots.length > 0 && (
             <details className="project-details project-screens">
               <summary>Ver telas do {name}</summary>
-              <div className={`project-screens-grid${isPortrait(image) ? ' project-screens-grid-portrait' : ''}`}>
+              <div className={`project-screens-grid${screenshots.every(isPortrait) ? ' project-screens-grid-portrait' : ''}`}>
                 {screenshots.map((screenshot) => (
                   <figure key={screenshot.src}>
                     <ProjectMedia image={screenshot} onPreview={onPreview} />

@@ -35,6 +35,31 @@
   /* SensoriAll: o celular inclina como se estivesse na mão do visitante. */
   .project-sensorial .project-image img { transform: rotateY(calc(var(--px, 0) * 24deg)) rotateX(calc(var(--py, 0) * -16deg)); transition: transform 450ms var(--ease); }
 
+  /* Soares Açaí: os ingredientes caem e quicam, o creme sobe e a calda escorre. */
+  .topping { transform: translateY(-150px) rotate(-70deg); transition: transform 260ms ease-in, opacity 220ms ease-in 40ms; }
+  .topping.is-in {
+    transform: none;
+    transition: transform 720ms linear(0, .04 9%, .16 18%, .36 27%, .64 36%, 1 45%, .9 52%, .86 58%, .9 64%, 1 72%, .97 80%, 1) calc(var(--i) * 90ms), opacity 120ms linear calc(var(--i) * 90ms);
+  }
+  .cup-cream { transition: transform 700ms var(--ease); }
+  .cup-drizzle { transition: opacity 250ms 150ms; }
+  .cup-drizzle.is-in { transition-delay: 0ms; }
+  .cup-drizzle path { transition: stroke-dashoffset 400ms var(--ease); }
+  .cup-drizzle.is-in path { transition: stroke-dashoffset 900ms ease-out; }
+  .cup-drizzle.is-in path + path { transition-delay: 500ms; }
+  .cup-shake { transform-origin: 150px 403px; }
+  .cup-shake-0 { animation: cup-shake-a 520ms ease-out 280ms; }
+  .cup-shake-1 { animation: cup-shake-b 520ms ease-out 280ms; }
+  .cup { transform: translate(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -8px)); transition: transform 700ms var(--ease); }
+  .project-soares-acai .project-image img { transform: translate(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 12px)); transition: transform 700ms var(--ease); }
+
+  /* For You: o laço chama o gesto, cai quando se desfaz e solta as borboletas. */
+  .gift-bow:not(.is-pulled) svg { animation: bow-call 5s ease-in-out infinite; }
+  .gift-bow:hover svg, .gift-bow:focus-visible svg { animation-play-state: paused; }
+  .is-released .gift-bow { transition: transform 750ms ease-in, opacity 250ms 500ms, visibility 0s 750ms; }
+  .butterflies svg { animation: fly-out calc(2600ms + var(--i) * 130ms) cubic-bezier(.25, .5, .5, 1) calc(450ms + var(--i) * 45ms) backwards; }
+  .butterfly-wing { animation: flap 130ms ease-in-out infinite alternate; }
+
   .project-details { interpolate-size: allow-keywords; }
   .project-details::details-content {
     block-size: 0;
@@ -64,6 +89,17 @@
   @keyframes line-up { from { transform: translateY(105%); } }
   @keyframes rise { from { opacity: 0; transform: translateY(1.05rem); } }
   @keyframes preview { from { opacity: 0; transform: translateY(.75rem) scale(.98); } }
+  @keyframes cup-shake-a { 0%, 100% { transform: none; } 25% { transform: scale(1.025, .975); } 55% { transform: rotate(-.8deg) scale(.99, 1.012); } 80% { transform: rotate(.5deg); } }
+  @keyframes cup-shake-b { 0%, 100% { transform: none; } 25% { transform: scale(1.025, .975); } 55% { transform: rotate(.8deg) scale(.99, 1.012); } 80% { transform: rotate(-.5deg); } }
+  @keyframes bow-call { 0%, 72%, 100% { transform: none; } 78% { transform: rotate(-3deg) scale(1.03); } 85% { transform: rotate(2.5deg) scale(1.03); } 92% { transform: rotate(-1deg); } }
+  @keyframes flap { from { transform: none; } to { transform: scaleX(.3); } }
+  @keyframes fly-out {
+    0% { opacity: 0; transform: scale(.2); }
+    12% { opacity: 1; }
+    45% { transform: translate(calc(var(--x) * .4), calc(var(--y) * .5 - 1.5rem)) rotate(calc(var(--turn) * -.4)) scale(var(--size)); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--turn)) scale(var(--size)); }
+  }
   @keyframes fade { from { opacity: 0; } }
   /* #5c7093 mantém contraste AA sobre branco mesmo antes de a palavra acender. */
   @keyframes ink-in { from { color: #5c7093; } to { color: var(--ink); } }
@@ -83,5 +119,6 @@
 
 @media print {
   .site-header, .scroll-nav, .scroll-progress { display: none; }
+  .topping:not(.is-in), .cup-drizzle:not(.is-in), .cup-cream:not(.is-in), .gift-wrap, .butterflies { display: none; }
   .will-reveal, .will-reveal * { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }

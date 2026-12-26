@@ -2,6 +2,7 @@
 
 ## Em desenvolvimento
 
+- Soares Açaí e For You na galeria: um copo que se monta conforme as escolhas e um presente em cetim que se abre ao puxar o laço, com teclado, toque e movimento reduzido.
 - Identidade em azul e branco com um tom por seção: abertura e projetos em azul-escuro, Sobre mim e Competências em branco e contato em azul-claro.
 - Abertura com retrato em fundo azul, luz que acompanha o cursor e enquadramento próprio para celular.
 - Competências em faixas que deslizam em sentidos alternados e se dissolvem nas bordas, com arraste, botão para parar e atalhos para os projetos.

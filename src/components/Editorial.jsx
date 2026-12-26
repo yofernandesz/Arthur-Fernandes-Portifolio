@@ -12,8 +12,8 @@ export function Media({ image, cover, width, height, sizes, eager = false }) {
       decoding="async" />
   );
 
-  // Enquadramento próprio para telas estreitas; o ponto de corte é o mesmo do CSS.
+  // Enquadramento próprio para telas estreitas; cada ponto de corte é o mesmo do CSS.
   return asset.mobile ? (
-    <picture><source media="(max-width: 899px)" srcSet={assetUrl(asset.mobile)} />{picture}</picture>
+    <picture><source media={`(max-width: ${asset.mobileUntil ?? 899}px)`} srcSet={assetUrl(asset.mobile)} />{picture}</picture>
   ) : picture;
 }
