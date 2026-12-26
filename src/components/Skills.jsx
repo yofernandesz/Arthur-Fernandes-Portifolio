@@ -1,13 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { portfolio } from '../data/portfolio.js';
-
-const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-const subscribeToMotion = (notify) => {
-  motionQuery.addEventListener('change', notify);
-  return () => motionQuery.removeEventListener('change', notify);
-};
-const prefersStill = () => motionQuery.matches;
+import { prefersStill, subscribeToMotion } from '../lib/motion.js';
 
 const DRAG_THRESHOLD = 6;
 

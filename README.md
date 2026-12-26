@@ -20,8 +20,10 @@
 | **BuscaGames** · [Demo](https://busca-games.vercel.app) · [Código](https://github.com/yofernandesz/BuscaGames) | Catálogo de jogos com avaliações, biblioteca pessoal e uma roleta para escolher o próximo jogo. | React, Vite, Node.js |
 | **Luminus** · [Capturas](#luminus) | Mede a iluminação em lux, registra o histórico da sessão e sugere atividades adequadas à luminosidade. | Android, Java, XML |
 | **SensoriAll** · [Capturas](#sensoriall) | Projeto acadêmico que monitora sensores do celular e explora a detecção de possíveis quedas. | Android, Kotlin, APIs REST |
+| **Soares Açaí** · [Demo](https://yofernandesz.github.io/Soares-A-a-/) · [Código](https://github.com/yofernandesz/Soares-A-a-) | Cardápio digital em que o cliente monta o açaí por etapas e envia o pedido pelo WhatsApp da loja. | React, TypeScript, Vite, GitHub Actions |
+| **For You** · [Demo](https://yofernandesz.github.io/For-You/) · [Código](https://github.com/yofernandesz/For-You) | Presente digital com fotos, carta e a história de um casal, embrulhado em cetim com um laço para puxar. | HTML, CSS, JavaScript, WebGL |
 
-No portfólio, o controle de luz do Luminus alterna entre as capturas reais de cada nível de iluminação. Clique na capa ou abra a galeria e selecione uma miniatura para ampliar a captura. Para voltar ao projeto, use o botão de fechar ou pressione **Esc**. No README, as miniaturas abrem os arquivos de imagem.
+No portfólio, o controle de luz do Luminus alterna entre as capturas reais de cada nível de iluminação. No Soares Açaí, o visitante escolhe os ingredientes e o copo se monta. No For You, puxar o laço abre o cetim e revela a tela do projeto. Clique na capa ou abra a galeria e selecione uma miniatura para ampliar a captura. Para voltar ao projeto, use o botão de fechar ou pressione **Esc**. No README, as miniaturas abrem os arquivos de imagem.
 
 ### Luminus
 
@@ -57,7 +59,7 @@ A interface usa React, JavaScript, HTML semântico, CSS nativo e ícones Lucide.
 | Caminho | Responsabilidade |
 | --- | --- |
 | `src/components/` | Seções, menus e componentes visuais |
-| `src/lib/visual.js` | Endereço das imagens e posição do cursor para os efeitos de luz |
+| `src/lib/` | Endereço das imagens, posição do cursor para os efeitos de luz, preferência de movimento e tecido em WebGL |
 | `src/data/portfolio.js` | Perfil, tecnologias, projetos, contatos e metadados |
 | `src/styles/` | Identidade visual, layout e movimento |
 | `public/` | Imagens WebP, fontes locais, favicon e metadados de compartilhamento |
@@ -83,15 +85,15 @@ npx playwright install chromium
 npm test
 ```
 
-O workflow está em [Qualidade e publicação](.github/workflows/ci.yml). Os testes verificam carregamento dos recursos, CSP, console, menu mobile, abertura por âncora, ausência de rolagem horizontal de 320 a 2560 px, navegação por teclado, controle de luz, links externos e detalhes dos projetos. A CI executa os testes com um prefixo de URL para verificar a compatibilidade com o GitHub Pages.
+O workflow está em [Qualidade e publicação](.github/workflows/ci.yml). Os testes verificam carregamento dos recursos, CSP, console, menu mobile, abertura por âncora, ausência de rolagem horizontal de 320 a 2560 px, navegação por teclado, controle de luz, montagem do copo, abertura do presente, links externos e detalhes dos projetos. A CI executa os testes com um prefixo de URL para verificar a compatibilidade com o GitHub Pages.
 
 ## Configuração e conteúdo
 
 `PORTFOLIO_URL` é opcional no desenvolvimento. Defina-a no ambiente de build ou em um arquivo local baseado em [.env.example](.env.example). Use a URL pública HTTPS completa, incluindo o prefixo do repositório quando aplicável. Esse valor define o caminho dos recursos, a URL canônica e os metadados sociais do build.
 
-- **Projetos e tecnologias.** Edite [portfolio.js](src/data/portfolio.js). Para incluir um projeto, copie uma entrada, use um `id` único e preencha dados verificados. `featured: true` dá mais espaço ao item na galeria. Uma tecnologia citada em um projeto vira, em Competências, um atalho para ele. Cada grupo de `skills` vira uma faixa em movimento, e os sentidos se alternam conforme a ordem.
+- **Projetos e tecnologias.** Edite [portfolio.js](src/data/portfolio.js). Para incluir um projeto, copie uma entrada, use um `id` único e preencha dados verificados. `featured: true` dá mais espaço ao item na galeria. `stage` escolhe um palco interativo (`cup` para o copo, `gift` para o presente); sem ele, a capa é exibida normalmente. Uma tecnologia citada em um projeto vira, em Competências, um atalho para ele. Cada grupo de `skills` vira uma faixa em movimento, e os sentidos se alternam conforme a ordem.
 - **Contatos.** Preencha `contact.email` com o endereço sem `mailto:` e os perfis com URLs HTTPS. Campos vazios ficam fora da interface.
-- **Imagens.** Salve os arquivos em `public/images/` e informe `src`, `alt`, `width` e `height` em `hero.photo`, `about.photo` ou no campo `image` do projeto. Use imagens quase quadradas para a apresentação e Sobre mim, e no formato 3:2 para capas de projetos. O caminho do arquivo começa em `/images/`. `hero.photo.mobile` é o recorte para telas de até 899 px, e `small` é uma versão menor da mesma imagem. Inclua capturas complementares em `screenshots`, com legendas: `companion: true` mostra a captura ao lado da capa, e `lux` a inclui no controle de luz. O original do retrato está em `retrato-formal.jpg`. Para compartilhar, ajuste `seo.image` (1200 × 630). O favicon vem de `seo.favicon`.
+- **Imagens.** Salve os arquivos em `public/images/` e informe `src`, `alt`, `width` e `height` em `hero.photo`, `about.photo` ou no campo `image` do projeto. Use imagens quase quadradas para a apresentação e Sobre mim, e no formato 3:2 para capas de projetos. O caminho do arquivo começa em `/images/`. `mobile` é o recorte para telas de até 899 px, ou até o valor de `mobileUntil`, e `small` é uma versão menor da mesma imagem. Inclua capturas complementares em `screenshots`, com legendas: `companion: true` mostra a captura ao lado da capa, e `lux` a inclui no controle de luz. O original do retrato está em `retrato-formal.jpg`. Para compartilhar, ajuste `seo.image` (1200 × 630). O favicon vem de `seo.favicon`.
 
 ## Segurança
 

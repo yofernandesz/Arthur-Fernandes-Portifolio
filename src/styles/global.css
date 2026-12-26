@@ -385,6 +385,98 @@ p, dd { text-wrap: pretty; }
   content: '';
 }
 
+/* Soares Açaí: o copo que se monta ao lado da tela real */
+.project-soares-acai .project-stage {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem);
+  background: radial-gradient(ellipse 75% 80% at 32% 45%, #7a2fce, #3c1470 65%, #260a3d);
+}
+.cup { display: block; width: 100%; max-width: 21rem; height: auto; overflow: visible; }
+.project-soares-acai .project-image { max-width: 17rem; }
+.project-soares-acai .project-stage .project-enlarge-icon { right: .35rem; bottom: .35rem; width: 1.85rem; height: 1.85rem; }
+.project-soares-acai .project-image img { border-radius: clamp(.8rem, 2vw, 1.4rem); }
+.topping, .cup-drizzle { opacity: 0; }
+.topping.is-in, .cup-drizzle.is-in { opacity: 1; }
+.cup-cream { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 100%; }
+.cup-cream.is-in { transform: none; }
+.cup-drizzle path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.cup-drizzle.is-in path { stroke-dashoffset: 0; }
+.cup-control { margin-top: 1.1rem; }
+.cup-control p { font-size: .95rem; font-weight: 600; }
+.cup-options { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.cup-options button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .5rem .95rem .5rem .75rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
+  border-radius: 2rem;
+  background: transparent;
+  font-size: .88rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 250ms, border-color 250ms, color 250ms, transform 160ms var(--ease);
+}
+.cup-options button:hover { border-color: var(--ink); }
+.cup-options button:active { transform: scale(.96); }
+.cup-options [aria-pressed="true"] { border-color: var(--sky); background: var(--sky); color: #12233e; }
+
+/* For You: cetim e laço sobre a tela real. O corte de 599 px é o mesmo da imagem. */
+.gift-stage { container-type: size; width: 100%; aspect-ratio: 585 / 840; background: #1b1440; }
+.gift-content, .gift-wrap, .butterflies { position: absolute; inset: 0; }
+.gift-content .project-enlarge, .gift-content picture { display: block; height: 100%; }
+.gift-content .project-enlarge:focus-visible { outline-offset: -6px; border-radius: 1.25rem; }
+.gift-wrap[hidden] { display: none; }
+/* Aparece até o WebGL desenhar o tecido e nos aparelhos em que ele não existe. */
+.gift-wrap:not(.is-live) {
+  background:
+    linear-gradient(90deg, transparent calc(50% - 4.25cqh), #c9236c 0, #ff6fa9 50%, #c9236c calc(50% + 4.25cqh), transparent 0),
+    linear-gradient(transparent calc(50% - 4.25cqh), #c9236c 0, #ff6fa9 50%, #c9236c calc(50% + 4.25cqh), transparent 0),
+    linear-gradient(100deg, #3b2191, #7d58dd 22%, #452a9f 38%, #8c68e8 57%, #3a208c 74%, #6e49cf);
+  opacity: calc(1 - var(--open, 0));
+}
+.gift-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gift-bow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(25rem, 88cqw, 66cqh);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  /* Arrastar na vertical continua rolando a página. */
+  touch-action: pan-y;
+  user-select: none;
+  transform: translate(-50%, -32.5%);
+}
+.gift-bow:active { cursor: grabbing; }
+.gift-bow:focus-visible { outline: 3px solid var(--white); outline-offset: -10px; border-radius: 1.5rem; }
+.gift-bow svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .5rem .6rem #12082e8c); }
+.gift-bow span {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  padding: .4rem .9rem;
+  border-radius: 2rem;
+  background: #1b1440d9;
+  color: var(--white);
+  font-size: .95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: opacity 250ms;
+}
+.gift-bow.is-pulled span { opacity: 0; }
+.is-released .gift-bow { visibility: hidden; opacity: 0; transform: translate(-50%, 90cqh) rotate(14deg); }
+.butterflies { overflow: hidden; pointer-events: none; }
+.butterflies svg { position: absolute; left: 50%; top: 50%; width: 4.5rem; margin: -2rem 0 0 -2.25rem; opacity: 0; }
+.gift-control { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; min-height: 50px; margin-top: 1.1rem; }
+.gift-control p { color: var(--quiet); font-size: .95rem; line-height: 1.5; }
+
 .project-content { display: grid; gap: 1.5rem; }
 .project-content h3 { font: 400 clamp(2.5rem, 5vw, 4.5rem)/1.02 var(--serif); letter-spacing: -.04em; scroll-margin-top: 38vh; }
 .project-category { margin-top: .75rem; color: var(--sky); font-size: .98rem; font-weight: 550; }
@@ -500,6 +592,8 @@ noscript:empty { display: none; }
 }
 
 @media (min-width: 600px) {
+  /* O limite de altura mantém o laço inteiro na tela com o celular deitado. */
+  .gift-stage { aspect-ratio: 16 / 9; max-height: max(17rem, 84svh); }
   .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

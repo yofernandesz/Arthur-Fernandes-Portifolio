@@ -25,7 +25,7 @@ test('build carrega imagens e fontes com CSP e sem erros no console', async ({ p
     await document.fonts.ready;
     return elements.map((element) => new URL(element.currentSrc).pathname);
   });
-  expect(images).toHaveLength(14);
+  expect(images).toHaveLength(20);
   expect(images.every((path) => path.startsWith(`${basePath}images/`))).toBeTruthy();
   await expect.poll(() => page.evaluate(() => document.fonts.check('16px Inter'))).toBeTruthy();
   expect(errors).toEqual([]);
@@ -112,6 +112,81 @@ test('controle de luz troca a captura do Luminus e competências levam ao projet
   await page.getByRole('link', { name: /^React ?, usado em BuscaGames/ }).click();
   await expect(page).toHaveURL(/#project-buscagames$/);
   await expect(page.getByRole('heading', { name: 'BuscaGames' })).toBeInViewport();
+});
+
+test('copo do Soares Açaí reage às escolhas pelo teclado e pelo toque', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto('./#project-soares-acai');
+  const soares = page.getByRole('article', { name: 'Soares Açaí' });
+  await expect(soares.getByRole('img', { name: 'Copo ilustrado de açaí com morango, banana e leite condensado' })).toBeVisible();
+  await soares.locator('.cup').scrollIntoViewIfNeeded();
+  await expect(soares.locator('.topping.is-in')).toHaveCount(6);
+
+  const kiwi = soares.getByRole('button', { name: 'Kiwi' });
+  await expect(kiwi).toHaveAttribute('aria-pressed', 'false');
+  await kiwi.focus();
+  await page.keyboard.press('Enter');
+  await expect(kiwi).toHaveAttribute('aria-pressed', 'true');
+  await expect(soares.locator('.topping.is-in')).toHaveCount(9);
+  for (const name of ['Morango', 'Banana', 'Kiwi', 'Leite condensado']) await soares.getByRole('button', { name }).click();
+  await expect(soares.getByRole('img', { name: 'Copo ilustrado de açaí puro' })).toBeVisible();
+  await expect(soares.locator('.topping.is-in')).toHaveCount(0);
+
+  for (const button of await soares.locator('.cup-options button').all()) {
+    expect((await button.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test('presente do For You abre pelo teclado, revela a tela e pode ser embrulhado de novo', async ({ page }) => {
+  await page.goto('./#project-for-you');
+  const gift = page.getByRole('article', { name: 'For You' });
+  const bow = gift.getByRole('button', { name: 'Puxar a fita e abrir o presente' });
+  const screen = gift.getByRole('button', { name: 'Ampliar For You · A lua e o tempo juntos' });
+  await expect(bow).toBeVisible();
+  // Fechado, o conteúdo fica fora do alcance do teclado e de leitores de tela.
+  const reachable = () => screen.evaluate((element) => { element.focus(); return document.activeElement === element; });
+  expect(await reachable()).toBe(false);
+  await bow.focus();
+  await page.keyboard.press('Enter');
+  await expect(bow).toBeHidden();
+  const control = gift.getByRole('button', { name: 'Embrulhar de novo' });
+  await expect(control).toBeFocused();
+  await screen.click();
+  await expect(page.getByRole('dialog')).toHaveAccessibleName('For You · A lua e o tempo juntos');
+  await page.keyboard.press('Escape');
+  await expect(screen).toBeFocused();
+  await control.click();
+  await expect(bow).toBeVisible();
+  expect(await reachable()).toBe(false);
+});
+
+test('laço do For You responde ao arraste, com volta quando o puxão é curto', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./#project-for-you');
+  const gift = page.getByRole('article', { name: 'For You' });
+  const bow = gift.locator('.gift-bow');
+  await bow.scrollIntoViewIfNeeded();
+  const height = () => gift.evaluate((element) => element.offsetHeight);
+  const before = await height();
+  const pull = async (distance) => {
+    const box = await bow.boundingBox();
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 3];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + distance, y, { steps: 6 });
+    await expect(bow).toHaveClass(/is-pulled/);
+    await page.mouse.up();
+  };
+  await pull(40);
+  await expect(bow).not.toHaveClass(/is-pulled/);
+  await expect(bow).toBeVisible();
+  await pull(140);
+  await expect(gift.getByRole('button', { name: 'Embrulhar de novo' })).toBeFocused({ timeout: 10_000 });
+  await expect(bow).toBeHidden();
+  // Abrir o presente não pode empurrar o resto da página.
+  expect(await height()).toBe(before);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
 test('faixas de competências se movem em sentidos opostos e podem ser paradas', async ({ page }) => {
