@@ -30,8 +30,8 @@ export const portfolio = {
     cover: '/images/profile/detalhe.webp',
   },
   skills: [
-    { group: 'Front-end', items: ['React', 'Vite', 'JavaScript', 'HTML', 'CSS', 'Django'] },
-    { group: 'Back-end e integração', items: ['Python', 'Java', 'PHP', 'C++', 'Node.js', 'APIs REST'] },
+    { group: 'Front-end', items: ['React', 'Vite', 'JavaScript', 'HTML', 'CSS'] },
+    { group: 'Back-end e integração', items: ['Python', 'Django', 'Java', 'PHP', 'C++', 'Node.js', 'APIs REST'] },
     { group: 'Bancos de dados', items: ['SQLite', 'MySQL', 'Supabase', 'MongoDB', 'NeonDB'] },
     { group: 'Versionamento', items: ['Git', 'GitHub', 'GitHub Actions'] },
     { group: 'Cloud e publicação', items: ['AWS', 'Vercel'] },
