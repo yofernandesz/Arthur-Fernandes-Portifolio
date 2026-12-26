@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { portfolio, sections } from '../data/portfolio.js';
 
 export function Brand({ onClick }) {
@@ -36,11 +35,11 @@ export function Header({ active, scrolled }) {
           <span /><span />
         </button>
         <nav aria-label="Principal" id="main-nav" className="main-nav">
-          {sections.filter(({ header }) => header).map(({ id, label }) => (
+          {sections.map(({ id, label }, index) => (
             <a key={id} className={id === 'contato' ? 'nav-contact' : undefined}
               href={`#${id}`} aria-current={active === id ? 'location' : undefined}
-              onClick={() => setOpen(false)}>
-              {label}{id === 'contato' && <ArrowUpRight size={15} aria-hidden="true" />}
+              style={{ '--i': index }} onClick={() => setOpen(false)}>
+              <span>{label}</span>
             </a>
           ))}
         </nav>
@@ -52,10 +51,9 @@ export function Header({ active, scrolled }) {
 export function ScrollNavigation({ active }) {
   return (
     <nav className="scroll-nav" aria-label="Seções">
-      {sections.map(({ id, label, number }) => (
-        <a key={id} href={`#${id}`} aria-label={`${number} — ${label}`}
-          aria-current={active === id ? 'location' : undefined}>
-          <span aria-hidden="true">{number}</span>
+      {sections.map(({ id, label }) => (
+        <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>
+          <span>{label}</span>
         </a>
       ))}
     </nav>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/desktop.webp" width="900" alt="Portfólio em azul-escuro no desktop, com o nome Arthur Fernandes e uma fotografia de arquitetura iluminada" />
+  <img src="docs/assets/desktop.webp" width="900" alt="Portfólio em azul e branco no desktop, com o nome Arthur Fernandes ao lado do retrato" />
 </p>
 
 <h1 align="center">Arthur Fernandes · Portfólio</h1>
@@ -21,7 +21,7 @@
 | **Luminus** · [Capturas](#luminus) | Mede a iluminação em lux, registra o histórico da sessão e sugere atividades adequadas à luminosidade. | Android, Java, XML |
 | **SensoriAll** · [Capturas](#sensoriall) | Projeto acadêmico que monitora sensores do celular e explora a detecção de possíveis quedas. | Android, Kotlin, APIs REST |
 
-No portfólio, clique na capa ou abra a galeria e selecione uma miniatura para ampliar a captura. Para voltar ao projeto, use o botão de fechar ou pressione **Esc**. No README, as miniaturas abrem os arquivos de imagem.
+No portfólio, o controle de luz do Luminus alterna entre as capturas reais de cada nível de iluminação. Clique na capa ou abra a galeria e selecione uma miniatura para ampliar a captura. Para voltar ao projeto, use o botão de fechar ou pressione **Esc**. No README, as miniaturas abrem os arquivos de imagem.
 
 ### Luminus
 
@@ -46,7 +46,7 @@ No portfólio, clique na capa ou abra a galeria e selecione uma miniatura para a
 <details>
 <summary>Ver a versão mobile</summary>
 
-<img src="docs/assets/mobile.webp" width="340" alt="Apresentação no celular com botões para projetos e perfil, seguidos da fotografia arquitetônica" />
+<img src="docs/assets/mobile.webp" width="340" alt="Apresentação no celular, com o retrato acima do nome e botões para projetos e contato" />
 
 </details>
 
@@ -57,6 +57,7 @@ A interface usa React, JavaScript, HTML semântico, CSS nativo e ícones Lucide.
 | Caminho | Responsabilidade |
 | --- | --- |
 | `src/components/` | Seções, menus e componentes visuais |
+| `src/lib/visual.js` | Endereço das imagens e posição do cursor para os efeitos de luz |
 | `src/data/portfolio.js` | Perfil, tecnologias, projetos, contatos e metadados |
 | `src/styles/` | Identidade visual, layout e movimento |
 | `public/` | Imagens WebP, fontes locais, favicon e metadados de compartilhamento |
@@ -82,15 +83,15 @@ npx playwright install chromium
 npm test
 ```
 
-O workflow está em [Qualidade e publicação](.github/workflows/ci.yml). Os testes verificam carregamento dos recursos, CSP, console, menu mobile, abertura por âncora, navegação por teclado, links externos e detalhes dos projetos. A CI executa os testes com um prefixo de URL para verificar a compatibilidade com o GitHub Pages.
+O workflow está em [Qualidade e publicação](.github/workflows/ci.yml). Os testes verificam carregamento dos recursos, CSP, console, menu mobile, abertura por âncora, ausência de rolagem horizontal de 320 a 2560 px, navegação por teclado, controle de luz, links externos e detalhes dos projetos. A CI executa os testes com um prefixo de URL para verificar a compatibilidade com o GitHub Pages.
 
 ## Configuração e conteúdo
 
 `PORTFOLIO_URL` é opcional no desenvolvimento. Defina-a no ambiente de build ou em um arquivo local baseado em [.env.example](.env.example). Use a URL pública HTTPS completa, incluindo o prefixo do repositório quando aplicável. Esse valor define o caminho dos recursos, a URL canônica e os metadados sociais do build.
 
-- **Projetos e tecnologias.** Edite [portfolio.js](src/data/portfolio.js). Para incluir um projeto, copie uma entrada, use um `id` único e preencha dados verificados. `featured: true` dá mais espaço ao item na galeria.
+- **Projetos e tecnologias.** Edite [portfolio.js](src/data/portfolio.js). Para incluir um projeto, copie uma entrada, use um `id` único e preencha dados verificados. `featured: true` dá mais espaço ao item na galeria. Uma tecnologia citada em um projeto vira, em Competências, um atalho para ele.
 - **Contatos.** Preencha `contact.email` com o endereço sem `mailto:` e os perfis com URLs HTTPS. Campos vazios ficam fora da interface.
-- **Imagens.** Salve os arquivos em `public/images/` e informe `src`, `alt`, `width` e `height` em `hero.photo`, `about.photo` ou no campo `image` do projeto. Use imagens quase quadradas para a apresentação e Sobre mim, e no formato 3:2 para capas de projetos. O caminho do arquivo começa em `/images/`. Para capturas de interface, use `image.screenshot: true` e inclua imagens complementares em `screenshots`, com legendas. Para compartilhar, ajuste `seo.image` (1200 × 630). O favicon vem de `seo.favicon`.
+- **Imagens.** Salve os arquivos em `public/images/` e informe `src`, `alt`, `width` e `height` em `hero.photo`, `about.photo` ou no campo `image` do projeto. Use imagens quase quadradas para a apresentação e Sobre mim, e no formato 3:2 para capas de projetos. O caminho do arquivo começa em `/images/`. `hero.photo.mobile` é o recorte para telas de até 899 px, e `small` é uma versão menor da mesma imagem. Inclua capturas complementares em `screenshots`, com legendas: `companion: true` mostra a captura ao lado da capa, e `lux` a inclui no controle de luz. O original do retrato está em `retrato-formal.jpg`. Para compartilhar, ajuste `seo.image` (1200 × 630). O favicon vem de `seo.favicon`.
 
 ## Segurança
 

@@ -2,6 +2,12 @@
 
 ## Em desenvolvimento
 
+- Identidade em azul e branco com um tom por seção: abertura e projetos em azul-escuro, Sobre mim e Competências em branco e contato em azul-claro.
+- Abertura com retrato em fundo azul, luz que acompanha o cursor e enquadramento próprio para celular.
+- Competências em índice tipográfico, com atalhos para os projetos em que cada tecnologia foi usada.
+- Projetos com interações próprias: profundidade no BuscaGames, controle de luz no Luminus e inclinação no SensoriAll.
+- Menu mobile em tela cheia, botão para copiar o e-mail e índice lateral com nomes das seções.
+- Pré-carregamento do retrato e da fonte de destaque.
 - Refinamento visual da tipografia, das grades de tecnologias e projetos, dos contatos e do rodapé em todos os tamanhos de tela.
 - Transições suaves nos detalhes dos projetos e na imagem ampliada, desativadas com movimento reduzido.
 - Nova identidade em azul-escuro, com tipografia de destaque e ações principais mais visíveis.

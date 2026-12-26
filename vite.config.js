@@ -21,6 +21,11 @@ export default defineConfig(({ mode }) => {
   const assetPath = (path) => `${base}${path.replace(/^\//, '')}`;
   const imageUrl = seo.image ? `${siteUrl?.origin ?? ''}${assetPath(seo.image.src)}` : '';
 
+  const heroImage = portfolio.hero.photo ?? { src: portfolio.hero.cover };
+  const heroPreloads = heroImage.mobile
+    ? [[heroImage.mobile, '(max-width: 899px)'], [heroImage.src, '(min-width: 900px)']]
+    : [[heroImage.src]];
+
   return {
     base,
     plugins: [
@@ -31,6 +36,8 @@ export default defineConfig(({ mode }) => {
           const tags = [
             `<title>${escapeHtml(title)}</title>`,
             `<link rel="icon" href="${escapeHtml(assetPath(seo.favicon))}" />`,
+            ...heroPreloads.map(([src, media]) => `<link rel="preload" href="${escapeHtml(assetPath(src))}" as="image"${media ? ` media="${media}"` : ''} fetchpriority="high" />`),
+            `<link rel="preload" href="${escapeHtml(assetPath('/fonts/playfair.woff2'))}" as="font" type="font/woff2" crossorigin />`,
             `<meta name="description" content="${escapeHtml(seo.description)}" />`,
             '<meta property="og:type" content="website" />',
             '<meta property="og:locale" content="pt_BR" />',

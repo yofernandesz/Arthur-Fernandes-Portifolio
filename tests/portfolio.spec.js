@@ -25,7 +25,7 @@ test('build carrega imagens e fontes com CSP e sem erros no console', async ({ p
     await document.fonts.ready;
     return elements.map((element) => new URL(element.currentSrc).pathname);
   });
-  expect(images).toHaveLength(13);
+  expect(images).toHaveLength(14);
   expect(images.every((path) => path.startsWith(`${basePath}images/`))).toBeTruthy();
   await expect.poll(() => page.evaluate(() => document.fonts.check('16px Inter'))).toBeTruthy();
   expect(errors).toEqual([]);
@@ -94,6 +94,37 @@ test('teclado, projetos e destinos externos', async ({ page }) => {
     expect(destination.protocol).toBe('https:');
     const rel = (await link.getAttribute('rel')).split(/\s+/);
     expect(rel).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
+  }
+});
+
+test('controle de luz troca a captura do Luminus e competências levam ao projeto', async ({ page }) => {
+  await page.goto('./#projetos');
+  const luminus = page.getByRole('article', { name: 'Luminus' });
+  const light = luminus.getByRole('slider', { name: 'Mude a luz do ambiente' });
+  await expect(light).toHaveAttribute('aria-valuetext', '450 lux, Iluminação moderada');
+  await light.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(light).toHaveAttribute('aria-valuetext', '1.200 lux, Iluminação intensa');
+  await expect(luminus.locator('.project-stage').getByRole('img')).toHaveAttribute('src', /iluminacao-intensa/);
+  await page.keyboard.press('Home');
+  await expect(luminus.locator('.project-stage').getByRole('img')).toHaveAttribute('src', /ambiente-escuro/);
+
+  await page.getByRole('link', { name: 'React, usado em BuscaGames' }).click();
+  await expect(page).toHaveURL(/#project-buscagames$/);
+  await expect(page.getByRole('heading', { name: 'BuscaGames' })).toBeInViewport();
+});
+
+test('não há rolagem horizontal entre 320 e 2560 px', async ({ page }) => {
+  await page.goto('./');
+  for (const width of [320, 390, 600, 768, 900, 1024, 1200, 1440, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 900 });
+    // body usa overflow-x: clip; por isso a medida considera os elementos, e não só o documento.
+    const overflowing = await page.locator('main :is(h1, h2, h3, p, a, button, li, dd, input), footer a').evaluateAll(
+      (elements, limit) => elements.filter((element) => element.getBoundingClientRect().right > limit + 1)
+        .map((element) => element.textContent), width,
+    );
+    expect(overflowing, `${width}px`).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
 });
 
