@@ -1,44 +1,75 @@
-import { ArrowUp, ArrowUpRight, Github, Instagram, Linkedin, Mail } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUp, ArrowUpRight, Check, Copy, Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import { portfolio, sections } from '../data/portfolio.js';
 import { Brand } from './Header.jsx';
-import { SectionLabel } from './Editorial.jsx';
 
 const { email, linkedin, instagram, github } = portfolio.contact;
+const handle = (url) => url && new URL(url).pathname.split('/').filter(Boolean).at(-1);
 const channels = [
-  { label: 'E-mail', url: email && `mailto:${email}`, Icon: Mail },
-  { label: 'LinkedIn', url: linkedin, Icon: Linkedin },
-  { label: 'Instagram', url: instagram, Icon: Instagram },
-  { label: 'GitHub', url: github, Icon: Github },
+  { label: 'LinkedIn', url: linkedin, detail: portfolio.name, Icon: Linkedin },
+  { label: 'Instagram', url: instagram, detail: `@${handle(instagram)}`, Icon: Instagram },
+  { label: 'GitHub', url: github, detail: `@${handle(github)}`, Icon: Github },
 ].filter(({ url }) => url);
 
-function ContactLinks() {
+function CopyEmail() {
+  const [status, setStatus] = useState('');
+
+  useEffect(() => {
+    if (!status) return undefined;
+    const timer = window.setTimeout(() => setStatus(''), 2500);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus('E-mail copiado');
+    } catch {
+      setStatus('Selecione o endereço para copiar');
+    }
+  }
+
+  const Icon = status === 'E-mail copiado' ? Check : Copy;
   return (
-    <ul className="contact-links">
-      {channels.map(({ label, url, Icon }) => {
-        const external = !url.startsWith('mailto:');
-        return (
-          <li key={label}>
-            <a href={url} target={external ? '_blank' : undefined}
-              rel={external ? 'noopener noreferrer' : undefined}
-              aria-label={external ? `${label} (nova aba)` : label}>
-              <Icon size={17} aria-hidden="true" /> {label}
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <button className="button button-text" type="button" onClick={copy}>
+        <Icon size={16} aria-hidden="true" /> {status || 'Copiar e-mail'}
+      </button>
+      <span className="visually-hidden" role="status">{status}</span>
+    </>
   );
 }
 
 export function Contact() {
   return (
     <section id="contato" aria-labelledby="contact-title" className="contact section-space" tabIndex={-1}>
-      <div className="shell contact-inner" data-reveal>
-        <SectionLabel>Contato</SectionLabel>
-        <h2 id="contact-title">Vamos construir <em>algo juntos?</em></h2>
-        <p>Encontre meus perfis para conversar sobre projetos e oportunidades.</p>
-        <ContactLinks />
+      <div className="shell contact-inner">
+        <div className="contact-lead" data-reveal>
+          <h2 id="contact-title">Vamos construir algo juntos?</h2>
+          <p>Escreva para conversar sobre projetos e oportunidades.</p>
+        </div>
+        <div className="contact-channels" data-reveal>
+          {email && (
+            <div className="contact-email">
+              <a className="contact-address" href={`mailto:${email}`}>{email.split('@')[0]}<wbr />@{email.split('@')[1]}</a>
+              <div className="contact-actions">
+                <a className="button button-primary" href={`mailto:${email}`}><Mail size={17} aria-hidden="true" /> Enviar e-mail</a>
+                <CopyEmail />
+              </div>
+            </div>
+          )}
+          <ul className="contact-links">
+            {channels.map(({ label, url, detail, Icon }) => (
+              <li key={label}>
+                <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label}, ${detail} (nova aba)`}>
+                  <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+                  <strong>{label}</strong><span>{detail}</span>
+                  <ArrowUpRight size={20} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -47,18 +78,13 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="shell">
-        <div className="footer-top">
-          <div><Brand /><p>{portfolio.role}</p></div>
-          <nav aria-label="Rodapé" className="footer-nav">
-            {sections.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
-          </nav>
-          <ContactLinks />
-          <a href="#inicio" className="back-top" aria-label="Voltar ao topo"><ArrowUp size={20} aria-hidden="true" /></a>
-        </div>
-        <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} {portfolio.name}. Todos os direitos reservados.</p>
-        </div>
+      <div className="shell footer-inner">
+        <Brand />
+        <nav aria-label="Rodapé" className="footer-nav">
+          {sections.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
+        </nav>
+        <a href="#inicio" className="back-top">Voltar ao topo <ArrowUp size={17} aria-hidden="true" /></a>
+        <p>© {new Date().getFullYear()} {portfolio.name}. Todos os direitos reservados.</p>
       </div>
     </footer>
   );

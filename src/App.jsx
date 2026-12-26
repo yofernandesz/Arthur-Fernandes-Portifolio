@@ -12,24 +12,28 @@ export default function App() {
 
   useEffect(() => {
     const landmarks = sections.map(({ id }) => document.getElementById(id));
-    const heroMedia = landmarks[0].querySelector('.portrait-media');
+    const heroMedia = landmarks[0].querySelector('.hero-media');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
 
     function measure() {
       frame = 0;
       const { scrollY, innerHeight } = window;
-      const maxScroll = document.documentElement.scrollHeight - innerHeight;
+      const root = document.documentElement;
+      const maxScroll = root.scrollHeight - innerHeight;
       const atBottom = maxScroll > 0 && scrollY >= maxScroll - 2;
       const marker = Math.min(innerHeight * 0.33, 260);
       const current = atBottom ? landmarks.at(-1) :
         landmarks.findLast((section) => section.getBoundingClientRect().top <= marker);
       setActive(current?.id ?? landmarks[0].id);
       setScrolled(scrollY > 12);
+      // O índice lateral fica sobre fundos claros e escuros: acompanha o que está atrás dele.
+      const behind = landmarks.findLast((section) => section.getBoundingClientRect().top <= innerHeight / 2);
+      root.dataset.tone = behind?.matches('.theme-light, .contact') ? 'light' : 'dark';
       progress.current.style.transform = `scaleX(${maxScroll > 0 ? scrollY / maxScroll : 0})`;
 
       if (!reducedMotion.matches && scrollY <= innerHeight) {
-        heroMedia.style.setProperty('--drift', `${Math.min(scrollY * 0.045, 18)}px`);
+        heroMedia.style.setProperty('--drift', `${Math.round(scrollY * 0.16)}px`);
       }
     }
 
@@ -43,7 +47,7 @@ export default function App() {
     window.addEventListener('resize', scheduleMeasure, { passive: true });
 
     if (window.scrollY === 0) {
-      const initialSection = landmarks.find(({ id }) => `#${id}` === window.location.hash);
+      const initialSection = document.getElementById(window.location.hash.slice(1));
       initialSection?.scrollIntoView({ behavior: 'instant' });
     }
 
@@ -55,7 +59,7 @@ export default function App() {
         target.classList.add('is-visible');
         observer.unobserve(target);
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.12 });
 
     if (reveal) {
       document.querySelectorAll('[data-reveal]').forEach((element) => {
@@ -76,7 +80,7 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-      <Header active={active === 'competencias' ? 'sobre' : active} scrolled={scrolled} />
+      <Header active={active} scrolled={scrolled} />
       <div className="scroll-progress" ref={progress} aria-hidden="true" />
       <ScrollNavigation active={active} />
       <main id="conteudo" tabIndex={-1}>

@@ -4,31 +4,37 @@ export const portfolio = {
   role: 'Desenvolvedor de Software',
   seo: {
     description: 'Conheça Arthur Fernandes, seus projetos de desenvolvimento de software, tecnologias e formas de contato profissional.',
-    image: { src: '/images/compartilhamento.jpg', alt: 'Monograma AF e a assinatura Arthur Fernandes', width: 1200, height: 630 },
+    image: { src: '/images/compartilhamento.jpg', alt: 'Arthur Fernandes, Desenvolvedor de Software, em fundo azul', width: 1200, height: 630 },
     favicon: '/favicon.svg',
   },
   hero: {
     headline: 'Desenvolvimento web e mobile, com foco na experiência de uso.',
     description: 'Explore três projetos: o catálogo de jogos BuscaGames, o medidor de luz Luminus e o aplicativo de sensores SensoriAll.',
-    photo: { src: '/images/profile/retrato-formal.jpg', alt: 'Arthur Fernandes de camisa preta, em fundo marrom', width: 1600, height: 900 },
+    photo: {
+      src: '/images/profile/retrato-azul.webp',
+      alt: 'Arthur Fernandes de camisa preta, em fundo azul',
+      width: 1600,
+      height: 900,
+      mobile: '/images/profile/retrato-azul-mobile.webp',
+    },
     cover: '/images/profile/arquitetura.webp',
   },
   about: {
-    intro: 'Sou Arthur Fernandes. Desenvolvo projetos para web e Android e me interesso por como o software pode facilitar tarefas do cotidiano.',
+    intro: 'Desenvolvo projetos para web e Android e me interesso por como o software pode facilitar tarefas do cotidiano.',
     approach: 'Gosto de partir do problema, testar ideias e dar atenção aos detalhes que tornam uma interface mais clara e simples de usar.',
     interests: 'Desenvolvimento web, interfaces e aplicações móveis.',
     goals: 'Aprofundar meus conhecimentos e colaborar em projetos com problemas reais para resolver.',
     education: '',
     experience: '',
-    photo: { src: '/images/profile/arthur-fernandes.webp', alt: 'Arthur Fernandes em um mirante à beira-mar', width: 960, height: 1280 },
+    photo: { src: '/images/profile/arthur-fernandes.webp', alt: 'Arthur Fernandes em um mirante à beira-mar', width: 960, height: 1280, small: { src: '/images/profile/arthur-fernandes-640.webp', width: 640 } },
     cover: '/images/profile/detalhe.webp',
   },
   skills: [
-    { group: 'Front-end', icon: 'layout', items: ['React', 'Vite', 'JavaScript', 'HTML', 'CSS', 'Django'] },
-    { group: 'Back-end e integração', icon: 'code', items: ['Python', 'Java', 'PHP', 'C++', 'Node.js', 'APIs REST'] },
-    { group: 'Bancos de dados', icon: 'database', items: ['SQLite', 'MySQL', 'Supabase', 'MongoDB', 'NeonDB'] },
-    { group: 'Versionamento', icon: 'branch', items: ['Git', 'GitHub', 'GitHub Actions'] },
-    { group: 'Cloud e publicação', icon: 'cloud', items: ['AWS', 'Vercel'] },
+    { group: 'Front-end', items: ['React', 'Vite', 'JavaScript', 'HTML', 'CSS'] },
+    { group: 'Back-end e integração', items: ['Python', 'Django', 'Java', 'PHP', 'C++', 'Node.js', 'APIs REST'] },
+    { group: 'Bancos de dados', items: ['SQLite', 'MySQL', 'Supabase', 'MongoDB', 'NeonDB'] },
+    { group: 'Versionamento', items: ['Git', 'GitHub', 'GitHub Actions'] },
+    { group: 'Cloud e publicação', items: ['AWS', 'Vercel'] },
   ],
   projects: [
     {
@@ -40,13 +46,13 @@ export const portfolio = {
       solution: 'Um catálogo organizado por categorias, com uma roleta para ajudar a escolher o próximo jogo e uma área para montar a biblioteca pessoal.',
       technologies: ['React', 'Vite', 'Node.js'],
       featured: true,
+      enlargeScreenshots: true,
       image: {
         src: '/images/projects/buscagames/catalogo.webp',
         alt: 'Página inicial do BuscaGames com jogos em destaque e opções de explorar o catálogo ou experimentar a roleta.',
         caption: 'BuscaGames · Catálogo',
         width: 1280,
         height: 611,
-        screenshot: true,
       },
       screenshots: [
         {
@@ -62,6 +68,7 @@ export const portfolio = {
           caption: 'Catálogo no celular',
           width: 375,
           height: 750,
+          companion: true,
         },
       ],
       demo: 'https://busca-games.vercel.app',
@@ -80,15 +87,16 @@ export const portfolio = {
         src: '/images/projects/luminus/iluminacao-moderada.webp',
         alt: 'Luminus medindo 450 lux e sugerindo leitura, estudo e desenho.',
         caption: 'Luminus · Iluminação moderada',
+        lux: 450,
         width: 540,
         height: 1200,
-        screenshot: true,
       },
       screenshots: [
         {
           src: '/images/projects/luminus/ambiente-escuro.webp',
           alt: 'Painel com leitura de 25 lux e sugestões para um ambiente escuro.',
           caption: 'Ambiente escuro',
+          lux: 25,
           width: 540,
           height: 1200,
         },
@@ -96,6 +104,7 @@ export const portfolio = {
           src: '/images/projects/luminus/iluminacao-baixa.webp',
           alt: 'Painel com leitura de 180 lux e sugestões para iluminação baixa.',
           caption: 'Iluminação baixa',
+          lux: 180,
           width: 540,
           height: 1200,
         },
@@ -103,6 +112,7 @@ export const portfolio = {
           src: '/images/projects/luminus/iluminacao-intensa.webp',
           alt: 'Painel com leitura de 1.200 lux e sugestões para iluminação intensa.',
           caption: 'Iluminação intensa',
+          lux: 1200,
           width: 540,
           height: 1200,
         },
@@ -123,7 +133,6 @@ export const portfolio = {
         caption: 'SensoriAll · Painel de proteção',
         width: 540,
         height: 1200,
-        screenshot: true,
       },
       screenshots: [
         {
@@ -159,9 +168,9 @@ export const portfolio = {
 };
 
 export const sections = [
-  { id: 'inicio', label: 'Início', number: '01', header: true },
-  { id: 'sobre', label: 'Sobre mim', number: '02', header: true },
-  { id: 'competencias', label: 'Competências', number: '03', header: false },
-  { id: 'projetos', label: 'Projetos', number: '04', header: true },
-  { id: 'contato', label: 'Contato', number: '05', header: true },
+  { id: 'inicio', label: 'Início' },
+  { id: 'sobre', label: 'Sobre mim' },
+  { id: 'competencias', label: 'Competências' },
+  { id: 'projetos', label: 'Projetos' },
+  { id: 'contato', label: 'Contato' },
 ];

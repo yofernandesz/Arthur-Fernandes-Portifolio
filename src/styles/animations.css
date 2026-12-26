@@ -1,23 +1,39 @@
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
-  .hero-in { animation: rise 720ms var(--ease) both; }
-  .hero-copy > :nth-child(2) { animation-delay: 80ms; }
-  .hero-copy > :nth-child(3) { animation-delay: 150ms; }
-  .hero-copy > :nth-child(4) { animation-delay: 215ms; }
-  .hero-copy > :nth-child(5) { animation-delay: 280ms; }
-  .hero-figure { animation-delay: 125ms; }
-  .hero-figure .portrait-frame { animation: unmask 790ms var(--ease) both; }
+  /* Entrada: a foto acende, o nome sobe, o texto acompanha. */
+  .hero-photo { animation: light-up 1400ms var(--ease) both; }
+  .line > * { animation: line-up 950ms var(--ease) 120ms both; }
+  .line + .line > * { animation-delay: 220ms; }
+  .hero-in { animation: rise 750ms var(--ease) 480ms both; }
+  .hero-in + .hero-in { animation-delay: 560ms; }
+  .hero-in + .hero-in + .hero-in { animation-delay: 640ms; }
+  .hero-in + .hero-in + .hero-in + .hero-in { animation-delay: 720ms; }
+  .hero-light { transition: transform 900ms var(--ease); }
 
-  .will-reveal {
-    opacity: 0;
-    transform: translate3d(0, 1.25rem, 0);
-    transition: opacity 630ms var(--ease) var(--delay, 0ms), transform 630ms var(--ease) var(--delay, 0ms), border-color 300ms;
-  }
-  .will-reveal[data-reveal="slide"] { transform: translate3d(.9rem, 0, 0); }
+  .menu-open .main-nav a { animation: rise 500ms var(--ease) calc(60ms + var(--i) * 45ms) both; }
+
+  .will-reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity 750ms var(--ease), transform 750ms var(--ease); }
   .will-reveal.is-visible, .will-reveal:focus-within { opacity: 1; transform: none; }
-  .will-reveal:focus-within { transition-delay: 0ms; }
-  .is-visible[data-reveal="image"] .about-media { animation: unmask 760ms var(--ease) both; }
+  .will-reveal[data-reveal="image"], .will-reveal[data-reveal="stage"] { transform: none; }
+  .will-reveal[data-reveal="image"] .about-media { clip-path: inset(0 0 100% 0 round 1.25rem); transition: clip-path 1100ms var(--ease); }
+  .will-reveal[data-reveal="image"].is-visible .about-media { clip-path: inset(-6rem -6rem -8rem -6rem round 1.25rem); }
+  .will-reveal .project-image { opacity: 0; transform: translateY(3.5rem); transition: opacity 800ms var(--ease) 150ms, transform 1000ms var(--ease) 150ms; }
+  .will-reveal.is-visible .project-image, .will-reveal:focus-within .project-image { opacity: 1; transform: none; }
+  .skill-group.will-reveal { transform: none; }
+  .skill-group.will-reveal li { opacity: 0; transform: translateY(.9rem); transition: opacity 550ms var(--ease) calc(var(--i) * 55ms), transform 550ms var(--ease) calc(var(--i) * 55ms); }
+  .skill-group.is-visible li, .skill-group:focus-within li { opacity: 1; transform: none; }
+
+  /* BuscaGames: o navegador e o celular se deslocam em profundidades diferentes. */
+  .project-buscagames .project-image img, .project-companion img { transition: transform 700ms var(--ease); }
+  .project-buscagames .project-image img { transform: translate(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -8px)); }
+  .project-companion img { transform: translate(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 16px)); }
+
+  /* Luminus: a captura acompanha a troca de luz. */
+  .project-luminus .project-image img { animation: fade 450ms var(--ease); }
+
+  /* SensoriAll: o celular inclina como se estivesse na mão do visitante. */
+  .project-sensorial .project-image img { transform: rotateY(calc(var(--px, 0) * 24deg)) rotateX(calc(var(--py, 0) * -16deg)); transition: transform 450ms var(--ease); }
 
   .project-details { interpolate-size: allow-keywords; }
   .project-details::details-content {
@@ -31,36 +47,41 @@
   .project-preview[open] { animation: preview 320ms var(--ease); }
   .project-preview[open]::backdrop { animation: fade 320ms var(--ease); }
 
-  @keyframes preview {
-    from { opacity: 0; transform: translateY(.75rem) scale(.98); }
+  /* Ligadas à rolagem e executadas pelo navegador. Sem suporte, o estado final fica visível. */
+  @supports (animation-timeline: view()) {
+    .about-intro { view-timeline: --intro; }
+    .about-intro span {
+      animation: ink-in linear both;
+      animation-timeline: --intro;
+      animation-range: cover calc(12% + var(--i) / var(--words) * 28%) cover calc(20% + var(--i) / var(--words) * 28%);
+    }
+    .about-media img { scale: 1.12; animation: drift-image linear both; animation-timeline: view(); }
+    .project-companion { animation: drift-phone linear both; animation-timeline: view(); }
   }
 
-  @keyframes fade {
-    from { opacity: 0; }
-  }
-
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(1.05rem); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes unmask {
-    from { clip-path: inset(9% 0 0); opacity: .35; }
-    to { clip-path: inset(-.7rem); opacity: 1; }
-  }
+  /* Parte de .15, e não de 0, para a imagem contar no LCP desde o primeiro quadro. */
+  @keyframes light-up { from { opacity: .15; } }
+  @keyframes line-up { from { transform: translateY(105%); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.05rem); } }
+  @keyframes preview { from { opacity: 0; transform: translateY(.75rem) scale(.98); } }
+  @keyframes fade { from { opacity: 0; } }
+  /* #5c7093 mantém contraste AA sobre branco mesmo antes de a palavra acender. */
+  @keyframes ink-in { from { color: #5c7093; } to { color: var(--ink); } }
+  @keyframes drift-image { from { translate: 0 -5%; } to { translate: 0 5%; } }
+  @keyframes drift-phone { from { translate: 0 18%; } to { translate: 0 -6%; } }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *, *::before, *::after, ::backdrop {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .portrait-media img, .project:hover .project-image img, .project:focus-within .project-image img { transform: none; }
+  .hero-media { transform: none; }
+  .hero-light { transform: translate(6%, -12%); }
 }
 
 @media print {
   .site-header, .scroll-nav, .scroll-progress { display: none; }
-  .hero { padding-top: 0; }
-  .will-reveal { opacity: 1; transform: none; }
+  .will-reveal, .will-reveal * { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
